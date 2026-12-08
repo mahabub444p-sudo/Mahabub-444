@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="siteTitleTag">MHABUB 444 - PANEL STORE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { game: ['Rajdhani', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --theme-accent: #22d3ee;
+            --theme-accent-rgb: 34, 211, 238;
+            --theme-accent-text: #06131a;
+            --theme-bg: #070b14;
+            --theme-card: #0e1626;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Devanagari', 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+            background-color: var(--theme-bg);
+            color: #f8fafc;
+            padding-bottom: 76px;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .pkg-name-box {
+            overflow: hidden;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .pkg-name-animated {
+            display: inline-block;
+            white-space: nowrap;
+            animation: pkgColorCycle 3.6s linear infinite, pkgNameGlide 4.5s ease-in-out infinite alternate;
+            font-weight: 800;
+        }
+
+        @keyframes pkgColorCycle {
+            0% {
+                color: var(--theme-accent);
+                text-shadow: 0 0 8px rgba(var(--theme-accent-rgb), 0.75);
+            }
+            25% {
+                color: #e879f9;
+                text-shadow: 0 0 8px rgba(232, 121, 249, 0.75);
+            }
+            50% {
+                color: #fbbf24;
+                text-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+            }
+            75% {
+                color: #34d399;
+                text-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+            }
+            100% {
+                color: var(--theme-accent);
+                text-shadow: 0 0 8px rgba(var(--theme-accent-rgb), 0.75);
+            }
+        }
+
+        @keyframes pkgNameGlide {
+            0% { transform: translateX(-14%); }
+            50% { transform: translateX(0%); }
+            100% { transform: translateX(14%); }
+        }
+
+        .neon-glow {
+            color: var(--theme-accent);
+            text-shadow: 0 0 10px rgba(var(--theme-accent-rgb), 0.65), 0 0 22px rgba(var(--theme-accent-rgb), 0.35);
+        }
+
+        .cyan-card {
+            background: var(--theme-card);
+            border: 1px solid rgba(var(--theme-accent-rgb), 0.3);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .theme-btn-solid {
+            background-color: var(--theme-accent);
+            color: var(--theme-accent-text);
+            box-shadow: 0 6px 18px rgba(var(--theme-accent-rgb), 0.28);
+            transition: filter 0.2s ease, transform 0.15s ease;
+        }
+        .theme-btn-solid:hover { filter: brightness(1.1); }
+
+        .theme-btn-soft {
+            background-color: rgba(var(--theme-accent-rgb), 0.16);
+            border: 1px solid rgba(var(--theme-accent-rgb), 0.42);
+            color: #f1f5f9;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .theme-btn-soft:hover { background-color: rgba(var(--theme-accent-rgb), 0.26); }
+
+        .theme-text { color: var(--theme-accent); }
+        .theme-border { border-color: rgba(var(--theme-accent-rgb), 0.38); }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); filter: drop-shadow(0 0 8px rgba(var(--theme-accent-rgb), 0.85)); }
+            50% { filter: drop-shadow(0 0 18px rgba(var(--theme-accent-rgb), 1)); }
+            100% { transform: rotate(360deg); filter: drop-shadow(0 0 8px rgba(var(--theme-accent-rgb), 0.85)); }
+        }
+        .rotating-shield { animation: rotateGlow 6s linear infinite; }
+
+        @keyframes resetSpinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .reset-spinner-wheel {
+            width: 58px;
+            height: 58px;
+            border-radius: 9999px;
+            border: 4px solid rgba(var(--theme-accent-rgb), 0.2);
+            border-top-color: var(--theme-accent);
+            border-right-color: #e879f9;
+            animation: resetSpinRing 0.85s linear infinite;
+            box-shadow: 0 0 18px rgba(var(--theme-accent-rgb), 0.45);
+        }
+
+        .shadow-mod-brand-title {
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 48%, #c084fc 72%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.75));
+        }
+
+        .sm-main-panel {
+            background: radial-gradient(circle at 50% 12%, rgba(59, 130, 246, 0.22) 0%, rgba(18, 8, 38, 0.94) 52%, rgba(7, 4, 17, 0.98) 100%);
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, #c084fc 0%, #7e22ce 45%, #2563eb 78%, #22d3ee 100%) 1;
+            box-shadow:
+                0 0 28px rgba(139, 92, 246, 0.55),
+                0 0 36px rgba(37, 99, 235, 0.35),
+                inset 0 0 22px rgba(126, 34, 206, 0.28);
+            border-radius: 22px;
+        }
+
+        .sm-rounded-shell {
+            border-radius: 24px;
+            background: radial-gradient(circle at 50% 15%, rgba(88, 28, 135, 0.28) 0%, rgba(12, 6, 26, 0.95) 60%, rgba(5, 3, 12, 0.99) 100%);
+            border: 2px solid #9333ea;
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.5), 0 0 24px rgba(59, 130, 246, 0.28);
+        }
+
+        .sm-authorize-title {
+            background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 45%, #d946ef 70%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 12px rgba(217, 70, 239, 0.6));
+        }
+
+        .sm-field-row {
+            background: rgba(15, 8, 32, 0.92);
+            border: 1.5px solid rgba(168, 85, 247, 0.72);
+            box-shadow: inset 0 0 12px rgba(147, 51, 234, 0.24), 0 0 12px rgba(168, 85, 247, 0.2);
+            border-radius: 14px;
+        }
+
+        .sm-login-btn {
+            background: linear-gradient(90deg, #a21caf 0%, #7c3aed 48%, #2563eb 85%, #38bdf8 100%);
+            box-shadow: 0 0 24px rgba(168, 85, 247, 0.75), 0 0 20px rgba(56, 189, 248, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            border: 1.5px solid rgba(232, 121, 249, 0.75);
+            border-radius: 9999px;
+        }
+        .sm-login-btn:hover { filter: brightness(1.12); }
+
+        .sm-side-hex {
+            background: linear-gradient(180deg, rgba(30, 12, 58, 0.95) 0%, rgba(10, 6, 22, 0.98) 100%);
+            border: 1.5px solid rgba(168, 85, 247, 0.75);
+            box-shadow: 0 0 14px rgba(147, 51, 234, 0.45);
+            clip-path: polygon(16% 0%, 84% 0%, 100% 22%, 100% 78%, 84% 100%, 16% 100%, 0% 78%, 0% 22%);
+        }
+
+        @keyframes floatCrownGlow {
+            0%, 100% { transform: translateY(0px) scale(1); filter: drop-shadow(0 0 12px rgba(216, 180, 254, 0.95)); }
+            50% { transform: translateY(-4px) scale(1.04); filter: drop-shadow(0 0 20px rgba(168, 85, 247, 1)); }
+        }
+        .floating-crown-glow { animation: floatCrownGlow 2.8s ease-in-out infinite; }
+
+        #topButterflySky {
+            position: fixed;
+            top: 44px;
+            left: 0;
+            right: 0;
+            height: 210px;
+            pointer-events: none !important;
+            z-index: 20;
+            overflow: hidden;
+        }
+
+        .butterfly-roamer {
+            position: absolute;
+            top: 24px;
+            left: -60px;
+            pointer-events: none !important;
+            filter: drop-shadow(0 0 10px rgba(var(--theme-accent-rgb), 0.55));
+            will-change: transform;
+        }
+
+        .butterfly-wings {
+            display: inline-block;
+            pointer-events: none !important;
+            transform-style: preserve-3d;
+            animation: wingFlap 0.34s ease-in-out infinite alternate;
+        }
+
+        @keyframes wingFlap {
+            0% { transform: scaleX(1) rotateY(0deg); }
+            50% { transform: scaleX(0.45) rotateY(55deg); }
+            100% { transform: scaleX(1) rotateY(0deg); }
+        }
+
+        @keyframes flyAcrossLeftToRight {
+            0% { transform: translate3d(-8vw, 10px, 0) scale(0.9) rotate(6deg); }
+            25% { transform: translate3d(24vw, -8px, 0) scale(1.05) rotate(-8deg); }
+            50% { transform: translate3d(52vw, 22px, 0) scale(0.96) rotate(9deg); }
+            75% { transform: translate3d(78vw, -4px, 0) scale(1.08) rotate(-7deg); }
+            100% { transform: translate3d(108vw, 14px, 0) scale(0.95) rotate(5deg); }
+        }
+
+        @keyframes flyAcrossRightToLeft {
+            0% { transform: translate3d(106vw, 18px, 0) scaleX(-1) scale(0.92); }
+            30% { transform: translate3d(72vw, -10px, 0) scaleX(-1) scale(1.04); }
+            65% { transform: translate3d(36vw, 28px, 0) scaleX(-1) scale(0.95); }
+            100% { transform: translate3d(-12vw, 6px, 0) scaleX(-1) scale(1); }
+        }
+
+        .fly-ltr-1 { top: 14px; animation: flyAcrossLeftToRight 11s ease-in-out infinite; }
+        .fly-ltr-2 { top: 58px; animation: flyAcrossLeftToRight 14s ease-in-out -4.5s infinite; }
+        .fly-rtl-1 { top: 32px; animation: flyAcrossRightToLeft 12.5s ease-in-out -2s infinite; }
+        .fly-rtl-2 { top: 86px; animation: flyAcrossRightToLeft 15.5s ease-in-out -8s infinite; }
+        .fly-ltr-3 { top: 112px; animation: flyAcrossLeftToRight 13.5s ease-in-out -6.5s infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div id="topButterflySky" aria-hidden="true">
+        <div class="butterfly-roamer fly-ltr-1">
+            <div class="butterfly-wings">
+                <svg width="42" height="34" viewBox="0 0 64 52" fill="none">
+                    <path d="M32 25C24 10 8 4 5 16C2 26 14 31 32 28Z" fill="#38bdf8" fill-opacity="0.92"/>
+                    <path d="M32 25C40 10 56 4 59 16C62 26 50 31 32 28Z" fill="#22d3ee" fill-opacity="0.92"/>
+                    <path d="M32 28C22 29 11 36 15 44C19 50 29 42 32 30Z" fill="#818cf8" fill-opacity="0.9"/>
+                    <path d="M32 28C42 29 53 36 49 44C45 50 35 42 32 30Z" fill="#34d399" fill-opacity="0.9"/>
+                    <rect x="30.5" y="14" width="3" height="24" rx="1.5" fill="#f8fafc"/>
+                </svg>
+            </div>
+        </div>
+        <div class="butterfly-roamer fly-rtl-1">
+            <div class="butterfly-wings">
+                <svg width="38" height="30" viewBox="0 0 64 52" fill="none">
+                    <path d="M32 25C24 10 8 4 5 16C2 26 14 31 32 28Z" fill="#f472b6" fill-opacity="0.92"/>
+                    <path d="M32 25C40 10 56 4 59 16C62 26 50 31 32 28Z" fill="#fb7185" fill-opacity="0.92"/>
+                    <path d="M32 28C22 29 11 36 15 44C19 50 29 42 32 30Z" fill="#c084fc" fill-opacity="0.9"/>
+                    <path d="M32 28C42 29 53 36 49 44C45 50 35 42 32 30Z" fill="#facc15" fill-opacity="0.9"/>
+                    <rect x="30.5" y="14" width="3" height="24" rx="1.5" fill="#ffffff"/>
+                </svg>
+            </div>
+        </div>
+        <div class="butterfly-roamer fly-ltr-2">
+            <div class="butterfly-wings">
+                <svg width="34" height="28" viewBox="0 0 64 52" fill="none">
+                    <path d="M32 25C24 10 8 4 5 16C2 26 14 31 32 28Z" fill="#fbbf24" fill-opacity="0.92"/>
+                    <path d="M32 25C40 10 56 4 59 16C62 26 50 31 32 28Z" fill="#fb923c" fill-opacity="0.92"/>
+                    <path d="M32 28C22 29 11 36 15 44C19 50 29 42 32 30Z" fill="#f43f5e" fill-opacity="0.88"/>
+                    <path d="M32 28C42 29 53 36 49 44C45 50 35 42 32 30Z" fill="#fde047" fill-opacity="0.88"/>
+                    <rect x="30.5" y="14" width="3" height="24" rx="1.5" fill="#f8fafc"/>
+                </svg>
+            </div>
+        </div>
+        <div class="butterfly-roamer fly-rtl-2">
+            <div class="butterfly-wings">
+                <svg width="36" height="30" viewBox="0 0 64 52" fill="none">
+                    <path d="M32 25C24 10 8 4 5 16C2 26 14 31 32 28Z" fill="#a855f7" fill-opacity="0.92"/>
+                    <path d="M32 25C40 10 56 4 59 16C62 26 50 31 32 28Z" fill="#2dd4bf" fill-opacity="0.92"/>
+                    <path d="M32 28C22 29 11 36 15 44C19 50 29 42 32 30Z" fill="#38bdf8" fill-opacity="0.9"/>
+                    <path d="M32 28C42 29 53 36 49 44C45 50 35 42 32 30Z" fill="#a3e635" fill-opacity="0.9"/>
+                    <rect x="30.5" y="14" width="3" height="24" rx="1.5" fill="#ffffff"/>
+                </svg>
+            </div>
+        </div>
+        <div class="butterfly-roamer fly-ltr-3">
+            <div class="butterfly-wings">
+                <svg width="32" height="26" viewBox="0 0 64 52" fill="none">
+                    <path d="M32 25C24 10 8 4 5 16C2 26 14 31 32 28Z" fill="#34d399" fill-opacity="0.92"/>
+                    <path d="M32 25C40 10 56 4 59 16C62 26 50 31 32 28Z" fill="#60a5fa" fill-opacity="0.92"/>
+                    <path d="M32 28C22 29 11 36 15 44C19 50 29 42 32 30Z" fill="#f472b6" fill-opacity="0.88"/>
+                    <path d="M32 28C42 29 53 36 49 44C45 50 35 42 32 30Z" fill="#22d3ee" fill-opacity="0.88"/>
+                    <rect x="30.5" y="14" width="3" height="24" rx="1.5" fill="#f8fafc"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div id="welcomeInterfaceModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-[#111e36] via-[#0b1322] to-[#070b14] border-2 theme-border shadow-2xl p-5 relative space-y-4 text-center">
+            <button type="button" onclick="closeWelcomeInterface(true)" aria-label="Close Welcome" class="w-8 h-8 rounded-full bg-slate-900/90 border theme-border theme-text hover:text-white flex items-center justify-center absolute top-3.5 right-3.5 transition">
+                <i class="fas fa-times text-sm"></i>
+            </button>
+
+            <div data-i18n="welcomeSub" class="text-xs font-bold text-slate-200 pr-6 leading-snug">
+                আপনি প্রবেশ করছেন ডিজিটাল স্টোরে
+            </div>
+
+            <div class="w-20 h-20 mx-auto rounded-2xl theme-btn-soft flex items-center justify-center shadow-lg">
+                <i class="fas fa-shield-alt text-4xl theme-text rotating-shield"></i>
+            </div>
+
+            <div class="space-y-1">
+                <div data-i18n="enterLatestPanel" class="text-[11px] font-bold tracking-widest theme-text uppercase">
+                    [ENTER THE LATEST PANEL]
+                </div>
+                <h2 class="font-game text-2xl font-black tracking-wider text-white neon-glow uppercase">
+                    MAHABUB 444 SHOP
+                </h2>
+                <p data-i18n="welcomeDesc" class="text-xs text-slate-400">
+                    নাম, ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলুন অথবা লগইন করুন।
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <a href="https://t.me/+NTSn-rZcQK80YTA1" target="_blank" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold py-3 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-sky-500/25 transition">
+                    <i class="fab fa-telegram-plane text-sm"></i>
+                    <span data-i18n="joinTelegram">Join Telegram</span>
+                </a>
+                <button type="button" onclick="closeWelcomeInterface(true)" class="theme-btn-solid font-bold py-3 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 transition">
+                    <i class="fas fa-check-circle text-sm"></i>
+                    <span data-i18n="understood">বুঝেছি</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="appearanceModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div class="cyan-card rounded-3xl max-w-md w-full p-5 relative max-h-[90vh] overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b theme-border pb-3">
+                <div>
+                    <h3 data-i18n="appearanceTitle" class="font-game text-lg font-extrabold theme-text uppercase">COLOR &amp; LANGUAGE</h3>
+                    <p data-i18n="appearanceSubtitle" class="text-[11px] text-slate-400">বাংলাদেশ, ইন্ডিয়া, ইংলিশ ও পাকিস্তান ভাষা এবং কালার</p>
+                </div>
+                <button type="button" onclick="closeAppearanceModal()" class="w-8 h-8 rounded-full bg-slate-900 border theme-border text-slate-300 hover:text-white flex items-center justify-center">
+                    <i class="fas fa-times text-sm"></i>
+                </button>
+            </div>
+
+            <div class="bg-[#070b14] border theme-border rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <label data-i18n="selectLanguage" class="text-xs font-bold text-white flex items-center gap-2">
+                        <i class="fas fa-globe theme-text"></i>
+                        <span>ভাষা সিলেক্ট করুন (BD / IN / EN / PK)</span>
+                    </label>
+                    <span id="activeLangCodeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full theme-btn-soft">BN</span>
+                </div>
+
+                <select id="languageSelectModal" onchange="setSiteLanguage(this.value)" class="w-full bg-[#0e1626] border theme-border rounded-xl p-2.5 text-xs font-bold text-white focus:outline-none">
+                    <option value="bn">🇧🇩 বাংলাদেশ (বাংলা)</option>
+                    <option value="hi">🇮🇳 ইন্ডিয়া (हिन्दी / India)</option>
+                    <option value="en">🇺🇸 ইংলিশ (English)</option>
+                    <option value="ur">🇵🇰 পাকিস্তান (اردو / Pakistan)</option>
+                </select>
+            </div>
+
+            <div class="bg-[#070b14] border theme-border rounded-2xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <label data-i18n="selectAnyColor" class="text-xs font-bold text-white flex items-center gap-2">
+                        <i class="fas fa-palette theme-text"></i>
+                        <span>কালার চেঞ্জ করুন (Pick Any Color)</span>
+                    </label>
+                    <span id="currentHexBadge" class="text-[11px] font-mono font-bold theme-text">#22D3EE</span>
+                </div>
+
+                <div class="flex items-center gap-2.5 bg-[#0e1626] border theme-border rounded-xl p-2">
+                    <input type="color" id="customColorPicker" value="#22d3ee" oninput="applyThemeColor(this.value)" class="w-11 h-10 rounded-lg cursor-pointer bg-transparent border-0">
+                    <div class="flex-1">
+                        <div data-i18n="customColorLabel" class="text-[10px] text-slate-400">যেকোনো কালার পিক করুন</div>
+                        <input type="text" id="customHexInput" value="#22d3ee" onchange="applyThemeColor(this.value)" class="w-full bg-transparent text-xs font-mono font-bold text-white focus:outline-none">
+                    </div>
+                    <button type="button" onclick="resetDefaultColor()" data-i18n="resetColor" class="theme-btn-soft px-2.5 py-1.5 rounded-lg text-[10px] font-bold">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-[#070b14] border theme-border rounded-2xl p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fas fa-feather-alt theme-text"></i>
+                    <div>
+                        <div class="text-xs font-bold text-white">উড়ন্ত প্রজাপতি (Flying Butterflies)</div>
+                        <div class="text-[10px] text-slate-400">উপরের অংশে প্রজাপতি ওড়ানো অন/অফ করুন</div>
+                    </div>
+                </div>
+                <button type="button" id="butterflyToggleBtn" onclick="toggleButterflies()" class="theme-btn-solid px-3 py-1.5 rounded-xl text-[11px] font-extrabold">
+                    ON
+                </button>
+            </div>
+
+            <button type="button" onclick="closeAppearanceModal()" data-i18n="saveAndClose" class="w-full theme-btn-solid font-game font-extrabold py-3 rounded-2xl text-sm">
+                SAVE &amp; APPLY
+            </button>
+        </div>
+    </div>
+
+    <input type="file" id="globalImageSelector" accept="image/*" class="hidden" onchange="handleLogoGallerySelect(event)">
+    <input type="file" id="panelBannerSelector" accept="image/*" class="hidden" onchange="handlePanelBannerSelect(event)">
+
+    <header class="bg-[#070b14]/95 backdrop-blur border-b theme-border sticky top-0 z-40 px-3 py-2.5">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <button type="button" onclick="switchTab('store')" class="w-9 h-9 rounded-full theme-btn-soft theme-text flex items-center justify-center shrink-0">
+                    <i class="fas fa-home text-sm"></i>
+                </button>
+                <button type="button" onclick="switchTab('account')" class="theme-btn-soft px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-bold truncate">
+                    <span class="w-5 h-5 rounded-full theme-btn-solid flex items-center justify-center text-[10px] shrink-0">
+                        <i class="fas fa-shield-alt"></i>
+                    </span>
+                    <span id="headerSiteName" class="font-game tracking-wide truncate">Mahabub 444</span>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="toggleButterflies()" title="Toggle Butterflies" class="theme-btn-soft theme-text w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center">
+                    <i class="fas fa-feather-alt text-[11px]"></i>
+                </button>
+                <button type="button" onclick="openAppearanceModal()" title="Color & Language" class="theme-btn-soft theme-text px-2.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1">
+                    <i class="fas fa-palette text-[11px]"></i>
+                    <span id="headerLangBadge" class="uppercase text-[10px] font-extrabold">BN</span>
+                </button>
+                <button type="button" onclick="switchTab('account')" title="My Balance" class="theme-btn-soft theme-text px-2.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1">
+                    <span>🇧🇩</span>
+                    <span id="headerBalBadge">0৳</span>
+                </button>
+                <button type="button" onclick="switchTab('orders')" class="w-9 h-9 rounded-full theme-btn-soft theme-text flex items-center justify-center relative" title="My Keys & Orders">
+                    <i class="fas fa-bell text-xs"></i>
+                </button>
+                <button type="button" onclick="toggleSidebar()" class="w-9 h-9 rounded-full theme-btn-soft theme-text flex items-center justify-center">
+                    <i class="fas fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/75 z-50 hidden" onclick="toggleSidebar()"></div>
+    <aside id="sidebar" class="fixed top-0 right-0 w-80 max-w-[88vw] h-full bg-[#0b1220] border-l theme-border z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between overflow-y-auto shadow-2xl">
+        <div>
+            <div class="bg-gradient-to-br from-slate-800 via-[#0e1626] to-[#070b14] p-5 relative border-b theme-border">
+                <button type="button" onclick="toggleSidebar()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/60">
+                    <i class="fas fa-times text-sm"></i>
+                </button>
+                <div class="flex flex-col items-center text-center pt-1">
+                    <div onclick="triggerGalleryUpload()" class="w-16 h-16 rounded-full border-2 theme-border bg-slate-950 flex items-center justify-center relative cursor-pointer shadow-lg mb-2.5">
+                        <span class="theme-text text-2xl"><i class="fas fa-user-shield"></i></span>
+                        <span class="w-6 h-6 rounded-full theme-btn-solid text-[10px] flex items-center justify-center absolute -bottom-0.5 -right-0.5 border border-slate-900">
+                            <i class="fas fa-camera"></i>
+                        </span>
+                    </div>
+                    <div data-i18n="welcomeBack" class="text-xs text-slate-300 font-medium">Welcome back,</div>
+                    <div id="drawerUserName" class="font-game text-xl font-extrabold text-white tracking-wide uppercase">GUEST USER</div>
+                    <div id="drawerUserEmail" class="text-[11px] theme-text mt-0.5 break-all">Not logged in</div>
+                </div>
+            </div>
+
+            <div class="p-3.5 space-y-2 text-xs font-bold">
+                <button type="button" onclick="openAppearanceModal(); toggleSidebar();" class="w-full cyan-card hover:border-white/40 px-4 py-3 rounded-xl flex items-center justify-between text-white transition">
+                    <span class="flex items-center gap-3"><i class="fas fa-palette theme-text w-4"></i><span data-i18n="colorAndLanguage">COLOR &amp; LANGUAGE</span></span>
+                    <span id="drawerLangPill" class="text-[10px] px-2 py-0.5 rounded-full theme-btn-soft uppercase">BN</span>
+                </button>
+                <button type="button" onclick="openWelcomeInterface(); toggleSidebar();" class="w-full cyan-card px-4 py-3 rounded-xl flex items-center gap-3 text-slate-100 transition">
+                    <i class="fab fa-telegram-plane theme-text w-4"></i><span data-i18n="welcomeTelegram">WELCOME &amp; TELEGRAM</span>
+                </button>
+                <button type="button" onclick="switchTab('orders'); toggleSidebar();" class="w-full cyan-card px-4 py-3 rounded-xl flex items-center justify-between text-slate-100 transition">
+                    <span class="flex items-center gap-3"><i class="fas fa-shopping-bag theme-text w-4"></i><span data-i18n="myOrdersCodes">MY ORDERS &amp; CODES</span></span>
+                    <i class="fas fa-chevron-down theme-text text-[11px]"></i>
+                </button>
+                <button type="button" onclick="switchTab('rewards'); toggleSidebar();" class="w-full cyan-card px-4 py-3 rounded-xl flex items-center gap-3 text-slate-100 transition">
+                    <i class="fas fa-trophy theme-text w-4"></i><span data-i18n="missionsRewards">MISSIONS &amp; REWARDS</span>
+                </button>
+                <button type="button" onclick="switchTab('spin'); toggleSidebar();" class="w-full cyan-card px-4 py-3 rounded-xl flex items-center gap-3 text-slate-100 transition">
+                    <i class="fas fa-dharmachakra theme-text w-4"></i><span data-i18n="spinWin">Spin &amp; Win</span>
+                </button>
+                <button type="button" onclick="switchTab('addfund'); toggleSidebar();" class="w-full cyan-card px-4 py-3 rounded-xl flex items-center gap-3 text-slate-100 transition">
+                    <i class="fas fa-wallet theme-text w-4"></i><span data-i18n="addFund">ADD FUND</span>
+                </button>
+                <button type="button" onclick="switchTab('reset'); toggleSidebar();" class="w-full cyan-card px-4 py-3 rounded-xl flex items-center gap-3 text-slate-100 transition">
+                    <i class="fas fa-sync-alt theme-text w-4"></i><span data-i18n="keyResetNow">KEY RESET NOW</span>
+                </button>
+                <button type="button" onclick="switchTab('support'); toggleSidebar();" class="w-full cyan-card px-4 py-3 rounded-xl flex items-center gap-3 text-slate-100 transition">
+                    <i class="fas fa-ticket-alt theme-text w-4"></i><span data-i18n="supportTicket">SUPPORT TICKET</span>
+                </button>
+
+                <div id="adminDrawerActions" class="hidden pt-2 space-y-2 border-t theme-border">
+                    <button type="button" onclick="openAddPackageSection(); toggleSidebar();" class="w-full theme-btn-soft px-4 py-3 rounded-xl flex items-center gap-3 text-white transition">
+                        <i class="fas fa-plus-circle theme-text w-4"></i><span>ADD / EDIT PACKAGES</span>
+                    </button>
+                    <button type="button" onclick="openKeyStockSection(); toggleSidebar();" class="w-full bg-violet-500/15 border border-violet-400/40 px-4 py-3 rounded-xl flex items-center gap-3 text-violet-300 transition">
+                        <i class="fas fa-key w-4"></i><span>KEY STOCK</span>
+                    </button>
+                    <button type="button" onclick="openSendMoneySection(); toggleSidebar();" class="w-full bg-emerald-500/15 border border-emerald-400/40 px-4 py-3 rounded-xl flex items-center gap-3 text-emerald-300 transition">
+                        <i class="fas fa-paper-plane w-4"></i><span>SEND MONEY (OWNER)</span>
+                    </button>
+                    <button type="button" onclick="switchTab('admin'); toggleSidebar();" class="w-full bg-amber-500/15 border border-amber-400/40 px-4 py-3 rounded-xl flex items-center gap-3 text-amber-300 transition">
+                        <i class="fas fa-shield-alt w-4"></i><span>ADMIN DASHBOARD</span>
+                    </button>
+                    <button type="button" onclick="openRegisteredUsersSection(); toggleSidebar();" class="w-full bg-sky-500/15 border border-sky-400/40 px-4 py-3 rounded-xl flex items-center justify-between text-sky-300 transition">
+                        <span class="flex items-center gap-3"><i class="fas fa-users w-4"></i><span>REGISTERED USERS</span></span>
+                        <span id="drawerUsersCountBadge" class="bg-sky-400 text-slate-950 font-extrabold text-[10px] px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+
+                <div class="pt-2">
+                    <button type="button" id="drawerAuthActionBtn" onclick="handleDrawerAuthClick()" class="w-full bg-rose-950/40 border border-rose-500/40 hover:bg-rose-900/50 px-4 py-3 rounded-xl flex items-center gap-3 text-rose-400 transition">
+                        <i class="fas fa-sign-out-alt w-4"></i><span>LOGIN / LOGOUT</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 border-t theme-border text-[10px] text-slate-400 flex items-center justify-between">
+            <span id="panelMainTitle" class="font-game theme-text font-bold">MAHABUB 444</span>
+            <span>v8.0 MAHABUB 444 UI</span>
+        </div>
+    </aside>
+
+    <main class="flex-grow max-w-3xl mx-auto px-3 py-4 w-full space-y-5 relative z-30">
+
+        <div id="storeView" class="space-y-4">
+            <div class="cyan-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full theme-btn-solid animate-pulse shrink-0"></span>
+                    <div data-i18n="panelsPackages" class="font-game text-base sm:text-lg font-extrabold tracking-wider neon-glow leading-tight uppercase">
+                        PANELS &amp;<br class="sm:hidden"> PACKAGES
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openAppearanceModal()" title="Color & Language" class="theme-btn-soft theme-text text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1 transition">
+                        <i class="fas fa-palette"></i>
+                        <i class="fas fa-globe"></i>
+                    </button>
+                    <button type="button" onclick="openAuth('login')" class="theme-btn-soft text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fas fa-user theme-text"></i>
+                        <span id="storeTopAuthText" data-i18n="loginAccountBtn" class="leading-tight text-left">Login /<br class="sm:hidden"> Account</span>
+                    </button>
+                    <button type="button" onclick="openAuth('register')" data-i18n="signUp" class="theme-btn-solid text-xs font-extrabold px-2.5 py-2 rounded-xl transition">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+
+            <div class="cyan-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl theme-btn-soft theme-text flex items-center justify-center shrink-0">
+                        <i class="fas fa-wallet text-base"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div data-i18n="myBalanceLabel" class="text-[11px] font-bold tracking-wider theme-text uppercase">MY BALANCE</div>
+                        <div class="font-game text-xl font-extrabold text-white leading-tight">
+                            <span id="storeMyBalance">0</span><span class="theme-text">৳</span> <span data-i18n="canBuyWithBalance" class="text-[11px] font-semibold text-slate-300">• ব্যালেন্স দিয়ে কেনা যাবে</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="switchTab('addfund')" data-i18n="addFundBtn" class="theme-btn-solid font-extrabold text-[11px] px-3 py-2 rounded-xl transition">
+                        + Add Fund
+                    </button>
+                    <button type="button" onclick="switchTab('orders')" data-i18n="myKeyBtn" class="theme-btn-soft text-white font-bold text-[11px] px-2.5 py-2 rounded-xl transition">
+                        My Key
+                    </button>
+                </div>
+            </div>
+
+            <div id="packagesContainer" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div id="loginView" class="hidden max-w-[440px] mx-auto w-full pt-2 pb-5 relative select-none">
+            <div class="sm-rounded-shell p-3 sm:p-4 relative overflow-hidden">
+                <div class="relative pt-1 pb-2 flex items-start justify-between gap-2">
+                    <div class="relative w-36 sm:w-44 h-36 sm:h-40 shrink-0 -ml-2 -mt-2">
+                        <svg viewBox="0 0 210 185" class="w-full h-full overflow-visible">
+                            <defs>
+                                <radialGradient id="smLeftAura" cx="55%" cy="45%" r="55%">
+                                    <stop offset="0%" stop-color="#a855f7" stop-opacity="0.5"/>
+                                    <stop offset="55%" stop-color="#2563eb" stop-opacity="0.24"/>
+                                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="smCrownGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#f5d0fe"/>
+                                    <stop offset="50%" stop-color="#c084fc"/>
+                                    <stop offset="100%" stop-color="#7e22ce"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="112" cy="86" r="78" fill="url(#smLeftAura)"/>
+                            <path d="M48 182 C54 134, 80 112, 118 112 C156 112, 178 134, 184 182 Z" fill="#0b0914" stroke="#9333ea" stroke-width="1.5"/>
+                            <path d="M72 78 C72 38, 162 38, 162 78 C166 108, 150 124, 118 124 C84 124, 68 108, 72 78 Z" fill="#120c24" stroke="#a855f7" stroke-width="2"/>
+                            <path d="M80 66 L74 44 L92 52 L98 32 L114 48 L124 30 L134 48 L152 36 L148 54 L164 48 L156 68 Z" fill="#090710"/>
+                            <ellipse cx="102" cy="78" rx="7" ry="3.5" fill="#e9d5ff" transform="rotate(-6 102 78)"/>
+                            <ellipse cx="134" cy="78" rx="7" ry="3.5" fill="#e9d5ff" transform="rotate(6 134 78)"/>
+                            <path d="M90 86 L146 86 L140 110 Q118 120 96 110 Z" fill="#090710" stroke="#a855f7" stroke-width="1.3"/>
+                            <text x="118" y="105" text-anchor="middle" fill="#c084fc" font-family="Rajdhani, sans-serif" font-weight="800" font-size="18">S</text>
+                            <g class="floating-crown-glow">
+                                <path d="M40 82 L36 66 L51 74 L60 61 L69 74 L84 66 L80 82 Z" fill="url(#smCrownGrad)" stroke="#fae8ff" stroke-width="1.5" stroke-linejoin="round"/>
+                                <rect x="42" y="82" width="36" height="4" rx="2" fill="#e879f9"/>
+                            </g>
+                            <path d="M22 128 Q42 104 70 104 Q84 106 86 116 L54 138 Z" fill="#17112b" stroke="#a855f7" stroke-width="1.4"/>
+                        </svg>
+                    </div>
+
+                    <div class="flex-1 pt-2 pr-1 text-center relative">
+                        <button type="button" onclick="switchTab('store')" aria-label="Close Page" class="w-8 h-8 rounded-full bg-[#120924] border border-purple-400/75 text-purple-100 hover:text-white flex items-center justify-center absolute -top-1 right-0 shadow-[0_0_12px_rgba(168,85,247,0.55)] transition">
+                            <i class="fas fa-times text-xs"></i>
+                        </button>
+
+                        <div class="flex justify-center mb-0.5">
+                            <svg viewBox="0 0 84 36" class="w-14 h-6 drop-shadow-[0_0_12px_rgba(192,132,252,0.9)]">
+                                <path d="M10 28 L6 10 L24 19 L42 6 L60 19 L78 10 L74 28 Z" fill="#e2e8f0" stroke="#c084fc" stroke-width="1.6" stroke-linejoin="round"/>
+                                <rect x="12" y="28" width="60" height="4.5" rx="2.2" fill="#c084fc"/>
+                            </svg>
+                        </div>
+
+                        <div class="font-game text-2xl sm:text-[28px] font-black italic tracking-wider uppercase shadow-mod-brand-title leading-none">
+                            MAHABUB 444
+                        </div>
+                        <div class="text-[9px] sm:text-[10px] font-extrabold tracking-[0.22em] text-purple-200/90 mt-1.5 uppercase">
+                            PLAY <span class="text-fuchsia-400 mx-0.5">•</span> ENJOY <span class="text-cyan-300 mx-0.5">•</span> BE PRO
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-2.5 -mt-2 relative z-10">
+                    <div class="flex flex-col gap-2.5 w-[72px] sm:w-[82px] shrink-0">
+                        <div class="sm-side-hex py-2.5 px-1.5 text-center space-y-1">
+                            <div class="text-cyan-300 text-sm"><i class="fas fa-rocket"></i></div>
+                            <div data-i18n="sideFastLogin" class="text-[10px] font-bold text-white leading-tight">Fast<br>Login</div>
+                        </div>
+                        <div class="sm-side-hex py-2.5 px-1.5 text-center space-y-1">
+                            <div class="text-emerald-300 text-sm"><i class="fas fa-shield-alt"></i></div>
+                            <div data-i18n="sideSecureSafe" class="text-[10px] font-bold text-white leading-tight">Secure<br>&amp; Safe</div>
+                        </div>
+                        <div class="sm-side-hex py-2.5 px-1.5 text-center space-y-1">
+                            <div class="text-fuchsia-400 text-sm"><i class="fas fa-bolt"></i></div>
+                            <div data-i18n="sideSupport247" class="text-[10px] font-bold text-white leading-tight">24/7<br>Support</div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 sm-main-panel px-3.5 sm:px-4 pt-6 pb-4 relative">
+                        <div class="w-11 h-12 rounded-xl bg-gradient-to-b from-blue-600 via-indigo-700 to-purple-800 border-2 border-cyan-300/80 shadow-[0_0_18px_rgba(56,189,248,0.75)] flex items-center justify-center absolute -top-5 left-1/2 -translate-x-1/2">
+                            <i class="fas fa-lock text-white text-base drop-shadow"></i>
+                        </div>
+
+                        <button type="button" onclick="switchTab('store')" aria-label="Close Card" class="w-7 h-7 rounded-full bg-[#1a0d30] border border-purple-400/75 text-purple-100 hover:text-white flex items-center justify-center absolute top-2.5 right-2.5 transition">
+                            <i class="fas fa-times text-[11px]"></i>
+                        </button>
+
+                        <div class="text-center mb-3.5">
+                            <h2 id="authViewHeading" data-i18n="authorizeAccess" class="font-game text-lg sm:text-[21px] font-black italic tracking-wide uppercase sm-authorize-title leading-tight">
+                                AUTHORIZE ACCESS
+                            </h2>
+                            <div id="authViewSubLabel" data-i18n="loginToContinue" class="text-[11px] font-semibold text-purple-100/80 mt-0.5">
+                                Login to Continue
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleQuickAuth(event)" class="space-y-3 text-left">
+                            <div id="quickNameFieldWrap" class="hidden sm-field-row px-3 py-2 flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-purple-950/90 border border-purple-400/50 flex items-center justify-center text-purple-300 text-sm shrink-0">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div data-i18n="fullNameLabel" class="text-[11px] font-bold text-white leading-tight">Full Name</div>
+                                    <input type="text" id="quickName" placeholder="Enter your full name" class="w-full bg-transparent text-[11px] text-purple-100/85 placeholder-purple-200/45 focus:outline-none mt-0.5">
+                                </div>
+                            </div>
+
+                            <div class="sm-field-row px-3 py-2 flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-fuchsia-950/80 border border-fuchsia-400/50 flex items-center justify-center text-fuchsia-400 text-sm shrink-0">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div data-i18n="emailLabel" class="text-xs font-extrabold text-white leading-tight">Email / Gmail</div>
+                                    <input type="text" id="quickUser" required placeholder="Enter email / gmail address" class="w-full bg-transparent text-[11px] text-purple-100/85 placeholder-purple-200/45 focus:outline-none mt-0.5">
+                                </div>
+                            </div>
+
+                            <div class="sm-field-row px-3 py-2 flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-purple-950/90 border border-purple-400/50 flex items-center justify-center text-purple-400 text-sm shrink-0">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <div data-i18n="passwordLabel" class="text-xs font-extrabold text-white leading-tight">Password</div>
+                                    <input type="password" id="quickPass" required placeholder="Enter password" class="w-full bg-transparent text-[11px] text-purple-100/85 placeholder-purple-200/45 focus:outline-none mt-0.5">
+                                </div>
+                                <button type="button" onclick="toggleQuickPassEye()" aria-label="Toggle Password" class="text-slate-300 hover:text-white text-xs shrink-0 px-1">
+                                    <i id="quickPassEyeIcon" class="fas fa-eye-slash"></i>
+                                </button>
+                            </div>
+
+                            <div class="pt-0.5">
+                                <button type="submit" id="quickSubmitBtn" class="w-full sm-login-btn font-game font-black py-2.5 px-4 rounded-full text-xs sm:text-sm tracking-wider text-white flex items-center justify-center gap-2 transition">
+                                    <i class="fas fa-sign-in-alt text-xs"></i>
+                                    <span data-i18n="loginNow">LOGIN NOW</span>
+                                    <span class="text-white/90 font-extrabold tracking-tighter text-xs">&gt;&gt;</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="mt-3.5 text-center space-y-1">
+                            <div id="quickSwitchPromptText" data-i18n="dontHaveAccount" class="text-[11px] text-purple-100/75">
+                                Don’t have an account?
+                            </div>
+                            <button type="button" onclick="toggleQuickRegisterMode()" class="inline-flex items-center justify-center gap-1 text-[11px] font-extrabold hover:opacity-90 transition flex-wrap">
+                                <i class="fas fa-user-plus text-fuchsia-400"></i>
+                                <span id="quickCreateHighlight" data-i18n="createAccountTitle" class="text-fuchsia-400 tracking-wide uppercase">CREATE ACCOUNT</span>
+                                <span id="quickCreateSubParens" data-i18n="createAccountSub" class="text-purple-100/80 font-semibold text-[10px]">(Name, Email, Password)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3.5 text-center flex items-center justify-center gap-2 text-[11px] font-semibold text-purple-100/80">
+                    <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-purple-400/50"></span>
+                    <i class="fas fa-bolt text-fuchsia-400 text-xs"></i>
+                    <span>Powered by <strong class="italic text-fuchsia-400 font-extrabold">Mahabub 444</strong></span>
+                    <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-purple-400/50"></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="accountView" class="hidden max-w-md mx-auto w-full space-y-4">
+            <div class="bg-gradient-to-r from-slate-800 via-[#111e36] to-[#0b1322] rounded-3xl p-5 flex items-center gap-4 border theme-border shadow-xl">
+                <div class="w-16 h-16 rounded-2xl bg-slate-950/80 border theme-border flex items-center justify-center shrink-0">
+                    <i class="fas fa-user theme-text text-2xl"></i>
+                </div>
+                <div class="min-w-0">
+                    <div id="accGreeting" class="font-game text-2xl font-extrabold text-white leading-tight truncate">Hello, HAMIM</div>
+                    <div id="accEmailSub" class="text-[11px] text-slate-300 truncate">user@example.com</div>
+                    <div id="accMemberSince" class="text-xs text-slate-400 mt-0.5">Member since Nov 2026</div>
+                    <div id="accRoleBadge" class="inline-block mt-1 text-[10px] font-bold px-2.5 py-0.5 rounded-full theme-btn-soft theme-text">User</div>
+                </div>
+            </div>
+
+            <div class="cyan-card rounded-3xl p-5 flex items-center justify-between">
+                <div>
+                    <div data-i18n="myBalanceAvailable" class="text-xs font-bold tracking-wider theme-text uppercase">MY BALANCE (AVAILABLE)</div>
+                    <div class="font-game text-4xl font-extrabold text-white mt-1">
+                        <span id="accBalanceNum">0</span><span class="theme-text">৳</span> <span class="text-sm font-semibold text-slate-300">BDT</span>
+                    </div>
+                    <div data-i18n="canBuyDirectly" class="text-[11px] text-slate-400 mt-1">এই ব্যালেন্স দিয়ে সরাসরি পাসওয়ার্ড/কি কিনতে পারবেন</div>
+                </div>
+                <button type="button" onclick="refreshAccountStats()" class="w-12 h-12 rounded-full theme-btn-soft theme-text flex items-center justify-center text-lg transition" title="Refresh Balance">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+                <div class="cyan-card rounded-3xl p-5 text-center">
+                    <div id="accTotalOrders" class="font-game text-3xl font-extrabold theme-text">0</div>
+                    <div data-i18n="totalOrders" class="text-xs font-bold tracking-wider text-slate-400 uppercase mt-1">TOTAL ORDERS</div>
+                </div>
+                <div class="cyan-card rounded-3xl p-5 text-center">
+                    <div class="font-game text-3xl font-extrabold theme-text"><span id="accTotalSpent">0</span>৳</div>
+                    <div data-i18n="totalSpent" class="text-xs font-bold tracking-wider text-slate-400 uppercase mt-1">TOTAL SPENT</div>
+                </div>
+            </div>
+
+            <div class="flex gap-2.5">
+                <button type="button" onclick="switchTab('store')" data-i18n="buyWithBalance" class="flex-1 theme-btn-solid font-game font-extrabold py-3 rounded-2xl text-xs transition">BUY WITH BALANCE</button>
+                <button type="button" onclick="switchTab('addfund')" data-i18n="addFund" class="flex-1 theme-btn-soft text-white font-game font-bold py-3 rounded-2xl text-xs transition">ADD FUND</button>
+                <button type="button" onclick="logout()" data-i18n="logout" class="bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/40 text-rose-300 font-bold px-3.5 py-3 rounded-2xl text-xs transition">Logout</button>
+            </div>
+        </div>
+
+        <div id="supportView" class="hidden max-w-md mx-auto w-full space-y-4">
+            <div class="cyan-card rounded-2xl px-4 py-3 flex items-center justify-between">
+                <button type="button" onclick="switchTab('store')" class="w-9 h-9 rounded-xl theme-btn-soft theme-text flex items-center justify-center">
+                    <i class="fas fa-arrow-left text-sm"></i>
+                </button>
+                <h2 data-i18n="supportTicketTitle" class="font-bold text-base theme-text">সাপোর্ট টিকেট</h2>
+                <button type="button" onclick="toggleSidebar()" class="w-9 h-9 rounded-xl theme-btn-soft theme-text flex items-center justify-center">
+                    <i class="fas fa-bars text-sm"></i>
+                </button>
+            </div>
+
+            <div class="cyan-card rounded-3xl p-5 space-y-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 theme-text font-bold text-lg">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span data-i18n="openNewTicket">নতুন টিকেট খুলুন</span>
+                    </div>
+                    <p data-i18n="ticketDesc" class="text-xs text-slate-300 leading-relaxed">
+                        পেমেন্ট, অর্ডার বা অ্যাকাউন্ট সংক্রান্ত যেকোনো সমস্যায় টিকেট খুলুন। ফোন নম্বর আর ট্রানজেকশন আইডি দিলে দ্রুত সমাধান হয়।
+                    </p>
+                </div>
+
+                <form onsubmit="submitSupportTicket(event)" class="space-y-4 text-xs">
+                    <div>
+                        <label data-i18n="phoneLabel" class="block font-bold text-slate-200 mb-1.5">ফোন নম্বর *</label>
+                        <input type="text" id="ticketPhone" required placeholder="01XXXXXXXXX" class="w-full bg-[#070b14] border theme-border rounded-2xl px-4 py-3.5 text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label data-i18n="trxLabel" class="block font-bold text-slate-200 mb-1.5">ট্রানজেকশন আইডি</label>
+                        <input type="text" id="ticketTrx" placeholder="TrxID" class="w-full bg-[#070b14] border theme-border rounded-2xl px-4 py-3.5 text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label data-i18n="problemLabel" class="block font-bold text-slate-200 mb-1.5">সমস্যাটা লিখুন *</label>
+                        <textarea id="ticketMsg" rows="4" required placeholder="..." class="w-full bg-[#070b14] border theme-border rounded-2xl px-4 py-3 text-sm text-white focus:outline-none"></textarea>
+                    </div>
+                    <button type="submit" data-i18n="submitTicket" class="w-full theme-btn-solid font-bold py-3.5 rounded-2xl text-sm transition">
+                        টিকেট সাবমিট করুন
+                    </button>
+                </form>
+            </div>
+
+            <div id="userTicketsList" class="space-y-2.5"></div>
+        </div>
+
+        <div id="addfundView" class="hidden max-w-md mx-auto w-full cyan-card rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b theme-border pb-3">
+                <h2 data-i18n="addFundHeader" class="font-game text-xl font-bold theme-text">ADD FUND (bKash / Nagad)</h2>
+                <button type="button" onclick="switchTab('store')" class="text-xs text-white theme-btn-soft px-3 py-1.5 rounded-xl">Back</button>
+            </div>
+            <div class="bg-[#070b14] border theme-border rounded-2xl p-4 text-xs text-slate-300 space-y-1.5">
+                <p>bKash Personal: <strong class="theme-text select-all">01798722193</strong></p>
+                <p>Nagad Personal: <strong class="theme-text select-all">01798722193</strong></p>
+                <p data-i18n="addFundInfo" class="text-slate-400 pt-1">টাকা পাঠিয়ে Sender Number ও TrxID সাবমিট করলে Owner অ্যাকাউন্টে ব্যালেন্স অ্যাড করে দেবেন।</p>
+            </div>
+            <form onsubmit="submitFundRequest(event)" class="space-y-3 text-xs">
+                <input type="number" id="fundAmount" required min="1" placeholder="Amount (BDT)" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white">
+                <select id="fundMethod" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white">
+                    <option value="bKash">bKash (01798722193)</option>
+                    <option value="Nagad">Nagad (01798722193)</option>
+                </select>
+                <input type="text" id="fundSender" required placeholder="Sender Number (01XXXXXXXXX)" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white">
+                <input type="text" id="fundTrx" required placeholder="Transaction ID (TrxID)" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white">
+                <button type="submit" data-i18n="submitFundReq" class="w-full theme-btn-solid font-game font-bold py-3 rounded-xl text-sm transition">SUBMIT FUND REQUEST</button>
+            </form>
+        </div>
+
+        <div id="ordersView" class="hidden max-w-xl mx-auto w-full space-y-4">
+            <div class="flex items-center justify-between cyan-card rounded-2xl px-4 py-3">
+                <h2 data-i18n="myOrdersKeys" class="font-game text-xl font-bold theme-text flex items-center gap-2">
+                    <i class="fas fa-key"></i>
+                    <span>MY ORDERS &amp; KEYS</span>
+                </h2>
+                <button type="button" onclick="switchTab('store')" class="text-xs text-white theme-btn-soft px-3 py-1.5 rounded-xl">Store</button>
+            </div>
+            <div id="userOrdersList" class="space-y-3"></div>
+        </div>
+
+        <div id="resetView" class="hidden max-w-md mx-auto w-full cyan-card rounded-3xl p-5 space-y-4 text-center">
+            <h2 data-i18n="keyResetNow" class="font-game text-xl font-bold theme-text">KEY RESET NOW</h2>
+
+            <div class="bg-[#070b14] border theme-border rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 text-left">
+                    <i class="fas fa-clock theme-text text-sm"></i>
+                    <div>
+                        <div class="font-bold text-white">⏳ Limit: 1 Day (24 Hours)</div>
+                        <div class="text-[11px] text-slate-400">✨ Max 3 resets allowed per day</div>
+                    </div>
+                </div>
+                <span id="resetQuotaBadge" class="theme-btn-soft theme-text font-extrabold text-[11px] px-2.5 py-1 rounded-full shrink-0">
+                    3/3 Left 🎯
+                </span>
+            </div>
+
+            <p data-i18n="resetDesc" class="text-xs text-slate-300">Select a product and enter your key or order ID to request a reset. 🔑</p>
+
+            <form id="keyResetForm" onsubmit="submitKeyReset(event)" class="space-y-3 text-xs text-left">
+                <div>
+                    <label class="block text-slate-200 font-bold mb-1">📦 Select Product</label>
+                    <select id="resetProductSelect" onchange="updateResetQuotaPreview()" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white font-bold"></select>
+                </div>
+                <input type="text" id="resetKeyInput" oninput="updateResetQuotaPreview()" required placeholder="🔑 Enter Password / License Key / Order ID" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white">
+                <button type="submit" id="requestResetBtn" data-i18n="requestReset" class="w-full theme-btn-solid font-game font-bold py-3 rounded-xl text-sm transition">🔄 REQUEST RESET</button>
+            </form>
+
+            <div id="resetSpinningBox" class="hidden py-6 px-4 rounded-2xl bg-[#070b14] border theme-border flex flex-col items-center justify-center space-y-3">
+                <div class="reset-spinner-wheel"></div>
+                <div class="text-xs font-bold theme-text tracking-wide animate-pulse">
+                    ⚙️ Resetting your key... (<span id="resetCountdownSec" class="font-mono text-white">10</span>s) ⏳
+                </div>
+                <div id="resetSpinningCodeLabel" class="text-[11px] font-mono text-slate-400"></div>
+            </div>
+
+            <div id="resetSuccessBox" class="hidden p-4 rounded-2xl bg-emerald-950/40 border border-emerald-400/50 space-y-3 text-center">
+                <div class="w-11 h-11 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300 text-lg">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div id="resetSuccessMessageText" class="text-sm font-extrabold text-emerald-200 leading-relaxed">
+                    ✅ Your key has been successfully reset! Please try again now. 🚀
+                </div>
+                <div id="resetSuccessKeyMeta" class="text-[11px] font-mono text-emerald-300/90 bg-black/40 border border-emerald-500/25 rounded-xl py-1.5 px-3 inline-block"></div>
+                <div class="flex items-center justify-center gap-2 pt-1 flex-wrap">
+                    <button type="button" id="resetResultCopyBtn" onclick="copyResetKeyResult(this)" class="theme-btn-solid font-extrabold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5 transition">
+                        <i class="fas fa-copy"></i>
+                        <span>Copy 📋</span>
+                    </button>
+                    <button type="button" onclick="resetKeyResetView()" class="theme-btn-soft text-white font-bold text-xs px-4 py-2 rounded-xl transition">
+                        Reset Again 🔄
+                    </button>
+                </div>
+            </div>
+
+            <div id="resetLimitBlockedBox" class="hidden p-4 rounded-2xl bg-rose-950/45 border border-rose-500/50 space-y-2.5 text-center">
+                <div class="w-11 h-11 mx-auto rounded-full bg-rose-500/20 border border-rose-400/50 flex items-center justify-center text-rose-300 text-lg">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <div class="text-sm font-extrabold text-rose-200 leading-relaxed">
+                    🚫 Daily Reset Limit (3/3) Reached!
+                </div>
+                <div id="resetBlockedDetail" class="text-xs text-rose-200/85">
+                    ⚠️ You can reset up to 3 times per day. Please try again after 24 hours. ⏳
+                </div>
+                <div class="pt-1">
+                    <button type="button" onclick="resetKeyResetView()" class="theme-btn-soft text-white font-bold text-xs px-4 py-2 rounded-xl transition">
+                        Got It 👍
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="rewardsView" class="hidden max-w-md mx-auto w-full cyan-card rounded-3xl p-6 text-center space-y-3">
+            <i class="fas fa-trophy theme-text text-3xl"></i>
+            <h2 data-i18n="missionsRewards" class="font-game text-xl font-bold theme-text">MISSIONS &amp; REWARDS</h2>
+            <p data-i18n="rewardsDesc" class="text-xs text-slate-400">নতুন মিশন ও রিওয়ার্ড আপডেটের জন্য টেলিগ্রামে যুক্ত থাকুন।</p>
+            <a href="https://t.me/+NTSn-rZcQK80YTA1" target="_blank" data-i18n="joinTelegram" class="inline-block theme-btn-solid font-bold text-xs px-5 py-2.5 rounded-xl">Join Telegram</a>
+        </div>
+
+        <div id="spinView" class="hidden max-w-md mx-auto w-full cyan-card rounded-3xl p-6 text-center space-y-4">
+            <i class="fas fa-dharmachakra theme-text text-4xl rotating-shield inline-block"></i>
+            <h2 data-i18n="spinWin" class="font-game text-xl font-bold theme-text">SPIN &amp; WIN</h2>
+            <p data-i18n="spinDesc" class="text-xs text-slate-400">স্পিন ইভেন্ট চালু হলে এখান থেকে বোনাস রিওয়ার্ড পাবেন।</p>
+            <button type="button" onclick="alert('Spin event will open soon!')" data-i18n="spinNow" class="theme-btn-solid font-game font-bold text-xs px-5 py-2.5 rounded-xl">SPIN NOW</button>
+        </div>
+
+        <div id="adminView" class="hidden max-w-xl mx-auto w-full space-y-5">
+            <div class="flex items-center justify-between cyan-card rounded-2xl px-4 py-3">
+                <h2 class="font-game text-lg font-bold theme-text flex items-center gap-2">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>ADMIN CONTROL PANEL</span>
+                </h2>
+                <button type="button" onclick="switchTab('store')" class="text-xs text-white theme-btn-soft px-3 py-1.5 rounded-xl">Store</button>
+            </div>
+
+            <div id="ownerCredentialsCard" class="cyan-card rounded-3xl p-5 space-y-3 text-xs border-amber-400/40">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-amber-300 text-sm flex items-center gap-2">
+                        <i class="fas fa-user-lock"></i>
+                        <span>OWNER CREDENTIALS (ইমেইল ও পাসওয়ার্ড এডিট)</span>
+                    </h3>
+                    <span class="text-[10px] bg-amber-500/15 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-bold">HASHED</span>
+                </div>
+                <form onsubmit="updateOwnerCredentialsForm(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-amber-200 font-bold mb-1">Owner Name</label>
+                        <input type="text" id="editOwnerName" required placeholder="Owner Name" class="w-full bg-[#070b14] border border-amber-400/30 rounded-xl p-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-amber-200 font-bold mb-1">New Owner Email</label>
+                        <input type="email" id="editOwnerEmail" required placeholder="New owner email" class="w-full bg-[#070b14] border border-amber-400/30 rounded-xl p-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-amber-200 font-bold mb-1">New Owner Password</label>
+                        <input type="text" id="editOwnerPass" required placeholder="New owner password" class="w-full bg-[#070b14] border border-amber-400/30 rounded-xl p-2.5 text-white font-mono">
+                    </div>
+                    <button type="submit" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-game font-extrabold py-2.5 rounded-xl text-sm transition">
+                        UPDATE OWNER EMAIL &amp; PASSWORD
+                    </button>
+                </form>
+            </div>
+
+            <div id="registeredUsersSection" class="cyan-card rounded-3xl p-5 space-y-3 text-xs border-sky-400/40">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-bold text-sky-300 text-sm flex items-center gap-2">
+                        <i class="fas fa-users"></i>
+                        <span>REGISTERED ACCOUNTS</span>
+                    </h3>
+                    <span id="totalRegisteredCount" class="bg-sky-500/20 text-sky-200 border border-sky-400/40 px-2.5 py-0.5 rounded-full font-extrabold">0 Accounts</span>
+                </div>
+                <div id="adminUserRoleList" class="space-y-2.5"></div>
+            </div>
+
+            <div id="autoKeyStockCard" class="cyan-card rounded-3xl p-5 space-y-3 text-xs border-violet-400/40">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-violet-300 text-sm flex items-center gap-2">
+                        <i class="fas fa-key"></i>
+                        <span>PASSWORD / KEY STOCK</span>
+                    </h3>
+                    <span class="text-[10px] bg-violet-500/15 text-violet-300 border border-violet-400/30 px-2.5 py-0.5 rounded-full font-bold">STOCK OUT WHEN EMPTY</span>
+                </div>
+                <form onsubmit="saveKeyStockForm(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-violet-200 font-bold mb-1">Select Product / Panel</label>
+                        <select id="stockPanelSelect" onchange="loadSelectedPanelStock()" class="w-full bg-[#070b14] border border-violet-400/30 rounded-xl p-2.5 text-white"></select>
+                    </div>
+                    <div>
+                        <label class="block text-violet-200 font-bold mb-1">Select Duration / Package</label>
+                        <select id="stockOptionSelect" onchange="loadSelectedPanelStock()" class="w-full bg-[#070b14] border border-violet-400/30 rounded-xl p-2.5 text-white"></select>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-violet-200 font-bold">Passwords / Keys for This Duration</label>
+                            <span id="stockCountBadge" class="text-[11px] font-bold text-violet-300">0 Keys in Stock</span>
+                        </div>
+                        <textarea id="stockKeysTextarea" rows="5" placeholder="Key / Password 1&#10;Key / Password 2" class="w-full bg-[#070b14] border border-violet-400/30 rounded-xl p-2.5 text-white font-mono text-xs"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-violet-400 hover:bg-violet-300 text-slate-950 font-game font-extrabold py-2.5 rounded-xl text-sm transition">
+                        SAVE KEY STOCK
+                    </button>
+                </form>
+            </div>
+
+            <div id="ownerSendMoneyCard" class="cyan-card rounded-3xl p-5 space-y-3 text-xs border-emerald-400/40">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-emerald-300 text-sm flex items-center gap-2">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>OWNER SEND MONEY TO ACCOUNT</span>
+                    </h3>
+                    <span class="text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full font-bold">OWNER ONLY</span>
+                </div>
+                <form onsubmit="ownerSendMoneyForm(event)" class="space-y-3">
+                    <input list="registeredUsersDatalist" type="text" id="ownerTargetAccount" required placeholder="Select or type user email..." class="w-full bg-[#070b14] border theme-border rounded-xl p-2.5 text-white">
+                    <datalist id="registeredUsersDatalist"></datalist>
+                    <div class="flex gap-2">
+                        <input type="number" id="ownerSendAmount" required min="1" placeholder="Amount (৳)" class="w-36 bg-[#070b14] border theme-border rounded-xl p-2.5 text-white">
+                        <button type="submit" class="flex-1 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-game font-extrabold py-2.5 rounded-xl text-sm transition">
+                            SEND MONEY NOW
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="addPackageCard" class="cyan-card rounded-3xl p-5 space-y-3 text-xs">
+                <div class="flex items-center justify-between">
+                    <h3 id="packageFormTitle" class="font-bold theme-text text-sm flex items-center gap-2">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add / Edit Product (Hour/Day Options &amp; Price)</span>
+                    </h3>
+                    <button type="button" id="cancelEditPanelBtn" onclick="resetPanelEditor()" class="hidden text-[11px] bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg">Cancel Edit</button>
+                </div>
+                <form onsubmit="savePanelForm(event)" class="space-y-3">
+                    <input type="hidden" id="editingPanelId" value="">
+                    <input type="text" id="newPanelName" required placeholder="Product / Panel Name (e.g. WIRE EXTERNAL)" class="w-full bg-[#070b14] border theme-border rounded-xl p-2.5 text-white">
+
+                    <div class="bg-[#070b14] border theme-border rounded-2xl p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-slate-200 font-bold">Options (ঘণ্টা / দিন ও প্রাইস)</label>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="applyHourDayPreset()" class="theme-btn-soft px-2 py-1 rounded-lg text-[10px] font-bold">
+                                    Hour + Day Preset
+                                </button>
+                                <button type="button" onclick="addOptionRow('', '')" class="bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 px-2 py-1 rounded-lg text-[10px] font-bold">
+                                    + Add Row
+                                </button>
+                            </div>
+                        </div>
+                        <div id="optionRowsContainer" class="space-y-2"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-200 font-bold mb-1">Telegram Download Link</label>
+                        <input type="url" id="newPanelSetupUrl" required placeholder="https://t.me/your_channel_or_file_link" class="w-full bg-[#070b14] border theme-border rounded-xl p-2.5 text-white">
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="newPanelImg" placeholder="Banner Image URL or pick from gallery" class="flex-1 bg-[#070b14] border theme-border rounded-xl p-2.5 text-white">
+                        <button type="button" onclick="document.getElementById('panelBannerSelector').click()" class="theme-btn-soft theme-text px-3 py-2.5 rounded-xl font-bold">
+                            <i class="fas fa-image"></i>
+                        </button>
+                    </div>
+
+                    <button type="submit" id="savePanelSubmitBtn" class="w-full theme-btn-solid font-game font-extrabold py-2.5 rounded-xl text-sm transition">
+                        PUBLISH PACKAGE
+                    </button>
+                </form>
+
+                <div class="pt-3 border-t theme-border space-y-2">
+                    <div class="theme-text font-bold text-xs">ALL PRODUCTS</div>
+                    <div id="ownerExistingPanelsList" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <div class="cyan-card rounded-3xl p-5 space-y-3 text-xs">
+                <h3 class="font-bold theme-text text-sm flex items-center gap-2">
+                    <i class="fas fa-receipt"></i>
+                    <span>Orders, TrxID &amp; Password/Key Delivery</span>
+                </h3>
+                <div id="adminOrdersList" class="space-y-3"></div>
+            </div>
+
+            <div class="cyan-card rounded-3xl p-5 space-y-3 text-xs">
+                <h3 class="font-bold theme-text text-sm flex items-center gap-2">
+                    <i class="fas fa-headset"></i>
+                    <span>Support Tickets, Key Reset Reports &amp; Fund Requests</span>
+                </h3>
+                <div id="adminTicketsList" class="space-y-2.5"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <button type="button" onclick="openAppearanceModal()" title="Color & Language" class="fixed bottom-36 right-4 w-11 h-11 rounded-full theme-btn-solid shadow-xl flex items-center justify-center z-40 border border-white/30 transition">
+        <i class="fas fa-palette text-base"></i>
+    </button>
+
+    <button type="button" onclick="switchTab('support')" title="Support Ticket" class="fixed bottom-20 right-4 w-12 h-12 rounded-full theme-btn-solid shadow-xl flex items-center justify-center z-40 border-2 border-white/30 transition">
+        <i class="fas fa-headset text-lg"></i>
+    </button>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-[#070b14]/95 backdrop-blur border-t theme-border z-40 px-2 py-1.5">
+        <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1 text-[11px] font-semibold">
+            <button type="button" id="bnav-store" onclick="switchTab('store')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl theme-btn-soft theme-text">
+                <i class="fas fa-home text-sm mb-0.5"></i>
+                <span data-i18n="navHome">Home</span>
+            </button>
+            <button type="button" id="bnav-addfund" onclick="switchTab('addfund')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-white">
+                <i class="fas fa-wallet text-sm mb-0.5"></i>
+                <span data-i18n="navAddFund">Add Fund</span>
+            </button>
+            <button type="button" id="bnav-reset" onclick="switchTab('reset')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-white">
+                <i class="fas fa-sync-alt text-sm mb-0.5"></i>
+                <span data-i18n="navReset">Reset</span>
+            </button>
+            <button type="button" id="bnav-orders" onclick="switchTab('orders')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-white">
+                <i class="fas fa-key text-sm mb-0.5"></i>
+                <span data-i18n="navMyKey">My Key</span>
+            </button>
+            <button type="button" id="bnav-account" onclick="switchTab('account')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-white">
+                <i class="fas fa-user text-sm mb-0.5"></i>
+                <span data-i18n="navAccount">Account</span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="checkoutModal" class="hidden fixed inset-0 bg-black/85 flex items-center justify-center z-50 p-4">
+        <div class="cyan-card rounded-3xl max-w-sm w-full p-6 relative max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeCheckout()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg"><i class="fas fa-times"></i></button>
+            <h3 data-i18n="buyPackage" class="font-game text-xl font-bold mb-3 theme-text">BUY PACKAGE</h3>
+            <div id="paymentDetails" class="mb-3 text-xs text-slate-300 space-y-1 bg-[#070b14] p-3 rounded-2xl border theme-border"></div>
+            <form onsubmit="submitPurchase(event)" class="space-y-3 text-xs">
+                <div>
+                    <label data-i18n="selectDurationPrice" class="block text-slate-200 font-bold mb-1">Select Duration &amp; Price</label>
+                    <select id="checkoutPriceSelect" onchange="updateCheckoutTotalDisplay()" class="w-full bg-[#070b14] border theme-border rounded-xl p-2.5 text-white"></select>
+                </div>
+
+                <div>
+                    <label data-i18n="paymentMethods" class="block text-slate-200 font-bold mb-1.5">Payment Methods</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="methodCard-Wallet Balance" onclick="selectPaymentMethodCard('Wallet Balance')" class="p-2.5 rounded-xl border border-emerald-400 bg-emerald-500/15 text-center transition">
+                            <div class="text-emerald-300 text-sm mb-1"><i class="fas fa-wallet"></i></div>
+                            <div class="font-bold text-[11px] text-white leading-tight">Wallet Pay</div>
+                        </button>
+                        <button type="button" id="methodCard-bKash" onclick="selectPaymentMethodCard('bKash')" class="p-2.5 rounded-xl border theme-border bg-[#070b14] text-center transition">
+                            <div class="text-pink-400 text-sm mb-1"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="font-bold text-[11px] text-white leading-tight">bKash</div>
+                            <div class="text-[10px] text-slate-400">Personal</div>
+                        </button>
+                        <button type="button" id="methodCard-Nagad" onclick="selectPaymentMethodCard('Nagad')" class="p-2.5 rounded-xl border theme-border bg-[#070b14] text-center transition">
+                            <div class="text-amber-400 text-sm mb-1"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="font-bold text-[11px] text-white leading-tight">Nagad</div>
+                            <div class="text-[10px] text-slate-400">Personal</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-200 font-bold mb-1">Payment Method</label>
+                    <select id="payMethod" onchange="updateCheckoutTotalDisplay()" class="w-full bg-[#070b14] border theme-border rounded-xl p-2.5 text-white">
+                        <option value="Wallet Balance">Wallet Balance (Instant)</option>
+                        <option value="bKash">bKash (Personal: 01798722193)</option>
+                        <option value="Nagad">Nagad (Personal: 01798722193)</option>
+                    </select>
+                </div>
+                <input type="text" id="senderNo" placeholder="Sender Number (01XXXXXXXXX)" class="w-full bg-[#070b14] border theme-border rounded-xl p-2.5 text-white">
+                <input type="text" id="trxId" placeholder="Transaction ID (TrxID or 'WALLET')" class="w-full bg-[#070b14] border theme-border rounded-xl p-2.5 text-white">
+                <button type="submit" id="confirmOrderBtn" class="w-full theme-btn-solid font-game font-bold py-3 rounded-xl text-sm transition">CONFIRM ORDER</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="authModal" class="hidden fixed inset-0 bg-black/85 flex items-center justify-center z-50 p-4">
+        <div class="cyan-card rounded-3xl max-w-sm w-full p-6 relative">
+            <button type="button" onclick="closeAuth()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>
+            <h3 id="authTitle" class="font-game text-xl font-bold mb-4 text-center theme-text">LOGIN</h3>
+            <form onsubmit="handleAuth(event)" class="space-y-3 text-xs">
+                <div id="authNameFieldWrap" class="hidden">
+                    <label data-i18n="fullNameLabel" class="block text-slate-200 font-bold mb-1">আপনার নাম (Full Name)</label>
+                    <input type="text" id="authName" placeholder="Enter your name" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white">
+                </div>
+                <div>
+                    <label data-i18n="emailLabel" class="block text-slate-200 font-bold mb-1">ইমেইল / জিমেইল (Email / Gmail)</label>
+                    <input type="text" id="authEmail" required placeholder="Enter email / gmail address" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white">
+                </div>
+                <div>
+                    <label data-i18n="passwordLabel" class="block text-slate-200 font-bold mb-1">পাসওয়ার্ড (Password)</label>
+                    <input type="password" id="authPass" required placeholder="Enter password" class="w-full bg-[#070b14] border theme-border rounded-xl p-3 text-white">
+                </div>
+                <button type="submit" id="authSubmitBtn" class="w-full theme-btn-solid font-game py-3 rounded-xl font-bold text-sm transition">LOGIN</button>
+            </form>
+            <div class="mt-3 text-center text-xs text-slate-400">
+                <span id="authSwitchText">Don't have an account?</span>
+                <button type="button" onclick="toggleAuthMode()" id="authSwitchBtn" class="theme-text font-semibold underline ml-1">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function _fastHash(str) {
+            const s = String(str || '');
+            let h1 = 0x811c9dc5;
+            let h2 = 0x01000193;
+            for (let i = 0; i < s.length; i++) {
+                const c = s.charCodeAt(i);
+                h1 ^= c;
+                h1 = Math.imul(h1, 0x01000193);
+                h2 ^= (c + i * 31);
+                h2 = Math.imul(h2, 0x85ebca6b);
+            }
+            return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+        }
+
+        function _credDigest(email, pass) {
+            return _fastHash(`${String(email || '').trim().toLowerCase()}::${String(pass || '').trim()}`);
+        }
+
+        const _DEF_OWNER_DIGEST = _credDigest("uyftuhvfryijfde6u@gmail.com", "82928292");
+        const _DEF_OWNER_NAME = "OWNER";
+
+        const OWNER_SESSION_KEY = "shadowModsOwnerSessionV18";
+        const USER_SESSION_KEY = "shadowModsUserSessionV18";
+        const OWNER_DIGEST_KEY = "shadowModsOwnerDigestV18";
+        const STORE_DATA_KEY = "shadowModsCyanStoreV18";
+        const APPEARANCE_KEY = "shadowModsUniversalAppearanceV18";
+        const BUTTERFLY_KEY = "shadowModsButterflyEnabledV18";
+        const PAYMENT_SUCCESS_BANNER = "✨ PAYMENT SUCCESSFUL ✨\n✅ Your payment has been completed successfully!\n💳 Transaction Completed 🎉";
+        const KEY_RESET_SUCCESS_MSG = "✅ Your key has been successfully reset! Please try again now. 🚀";
+        const RESET_WAIT_SECONDS = 10;
+        const MAX_DAILY_RESETS = 3;
+        const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+        let quickRegisterMode = false;
+        let resetTimerHandle = null;
+        let resetCountdownInterval = null;
+        let lastResetKeyCode = "";
+
+        function toggleQuickPassEye() {
+            const inp = document.getElementById('quickPass');
+            const icon = document.getElementById('quickPassEyeIcon');
+            if (!inp || !icon) return;
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                icon.className = 'fas fa-eye';
+            } else {
+                inp.type = 'password';
+                icon.className = 'fas fa-eye-slash';
+            }
+        }
+
+        function setQuickRegisterMode(isReg) {
+            quickRegisterMode = Boolean(isReg);
+            const nameWrap = document.getElementById('quickNameFieldWrap');
+            const nameInp = document.getElementById('quickName');
+            const heading = document.getElementById('authViewHeading');
+            const subLabel = document.getElementById('authViewSubLabel');
+            const submitBtn = document.getElementById('quickSubmitBtn');
+            const promptTxt = document.getElementById('quickSwitchPromptText');
+            const highlightTxt = document.getElementById('quickCreateHighlight');
+            const subParens = document.getElementById('quickCreateSubParens');
+
+            if (quickRegisterMode) {
+                nameWrap?.classList.remove('hidden');
+                if (nameInp) nameInp.required = true;
+                if (heading) heading.innerText = getText('createAccountTitle');
+                if (subLabel) subLabel.innerText = getText('registerNewAccount');
+                if (submitBtn) submitBtn.innerHTML = `<i class="fas fa-user-plus text-xs"></i><span>${getText('createAccountTitle')}</span><span class="text-white/90 font-extrabold tracking-tighter text-xs">&gt;&gt;</span>`;
+                if (promptTxt) promptTxt.innerText = getText('alreadyHaveAccount');
+                if (highlightTxt) highlightTxt.innerText = getText('loginNow');
+                if (subParens) subParens.innerText = getText('loginSubParens');
+            } else {
+                nameWrap?.classList.add('hidden');
+                if (nameInp) nameInp.required = false;
+                if (heading) heading.innerText = getText('authorizeAccess');
+                if (subLabel) subLabel.innerText = getText('loginToContinue');
+                if (submitBtn) submitBtn.innerHTML = `<i class="fas fa-sign-in-alt text-xs"></i><span>${getText('loginNow')}</span><span class="text-white/90 font-extrabold tracking-tighter text-xs">&gt;&gt;</span>`;
+                if (promptTxt) promptTxt.innerText = getText('dontHaveAccount');
+                if (highlightTxt) highlightTxt.innerText = getText('createAccountTitle');
+                if (subParens) subParens.innerText = getText('createAccountSub');
+            }
+        }
+
+        function toggleQuickRegisterMode() {
+            setQuickRegisterMode(!quickRegisterMode);
+        }
+
+        function isButterflyEnabled() {
+            const saved = localStorage.getItem(BUTTERFLY_KEY);
+            return saved === null ? true : saved === '1';
+        }
+
+        function applyButterflyState() {
+            const enabled = isButterflyEnabled();
+            const sky = document.getElementById('topButterflySky');
+            const btn = document.getElementById('butterflyToggleBtn');
+            if (sky) sky.classList.toggle('hidden', !enabled);
+            if (btn) {
+                btn.innerText = enabled ? 'ON' : 'OFF';
+                btn.className = enabled
+                    ? 'theme-btn-solid px-3 py-1.5 rounded-xl text-[11px] font-extrabold'
+                    : 'bg-slate-800 text-slate-300 border border-slate-600 px-3 py-1.5 rounded-xl text-[11px] font-extrabold';
+            }
+        }
+
+        function toggleButterflies() {
+            localStorage.setItem(BUTTERFLY_KEY, isButterflyEnabled() ? '0' : '1');
+            applyButterflyState();
+        }
+
+        const TRANSLATIONS = {
+            bn: {
+                welcomeSub: "আপনি প্রবেশ করছেন ডিজিটাল স্টোরে",
+                enterLatestPanel: "[ENTER THE LATEST PANEL]",
+                welcomeDesc: "নাম, ইমেইল ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট খুলুন অথবা লগইন করুন।",
+                joinTelegram: "Join Telegram",
+                understood: "বুঝেছি",
+                appearanceTitle: "কালার ও ভাষা সেটিংস",
+                appearanceSubtitle: "বাংলাদেশ, ইন্ডিয়া, ইংলিশ ও পাকিস্তান ভাষা এবং কালার",
+                selectLanguage: "ভাষা সিলেক্ট করুন (BD / IN / EN / PK)",
+                selectAnyColor: "কালার চেঞ্জ করুন (Pick Any Color)",
+                customColorLabel: "যেকোনো কালার পিক করুন",
+                resetColor: "রিসেট",
+                saveAndClose: "সেভ ও প্রয়োগ করুন",
+                welcomeBack: "স্বাগতম,",
+                colorAndLanguage: "কালার ও ভাষা",
+                welcomeTelegram: "ওয়েলকাম ও টেলিগ্রাম",
+                myOrdersCodes: "আমার অর্ডার ও কোড",
+                missionsRewards: "মিশন ও রিওয়ার্ড",
+                spinWin: "স্পিন ও উইন",
+                addFund: "অ্যাড ফান্ড",
+                keyResetNow: "কি রিসেট করুন",
+                supportTicket: "সাপোর্ট টিকেট",
+                panelsPackages: "প্যানেল ও প্যাকেজসমূহ",
+                loginAccountBtn: "লগইন /<br class=\"sm:hidden\"> অ্যাকাউন্ট",
+                signUp: "সাইন আপ",
+                myBalanceLabel: "আমার ব্যালেন্স",
+                canBuyWithBalance: "• ব্যালেন্স দিয়ে কেনা যাবে",
+                addFundBtn: "+ অ্যাড ফান্ড",
+                myKeyBtn: "আমার কি",
+                sideFastLogin: "দ্রুত<br>লগইন",
+                sideSecureSafe: "নিরাপদ<br>সিস্টেম",
+                sideSupport247: "২৪/৭<br>সাপোর্ট",
+                authorizeAccess: "অ্যাকাউন্ট অ্যাক্সেস",
+                loginToContinue: "চালিয়ে যেতে লগইন করুন",
+                registerNewAccount: "নতুন অ্যাকাউন্ট তৈরি করুন",
+                dontHaveAccount: "অ্যাকাউন্ট নেই?",
+                alreadyHaveAccount: "আগে থেকেই অ্যাকাউন্ট আছে?",
+                createAccountTitle: "অ্যাকাউন্ট খুলুন",
+                createAccountSub: "(নাম, ইমেইল, পাসওয়ার্ড)",
+                loginSubParens: "(ইমেইল, পাসওয়ার্ড)",
+                loginNow: "লগইন করুন",
+                createAccountBtn: "অ্যাকাউন্ট খুলুন (নাম, ইমেইল, পাসওয়ার্ড)",
+                myBalanceAvailable: "আমার ব্যালেন্স (ব্যবহারযোগ্য)",
+                canBuyDirectly: "এই ব্যালেন্স দিয়ে সরাসরি পাসওয়ার্ড/কি কিনতে পারবেন",
+                totalOrders: "মোট অর্ডার",
+                totalSpent: "মোট খরচ",
+                buyWithBalance: "ব্যালেন্স দিয়ে কিনুন",
+                logout: "লগআউট",
+                supportTicketTitle: "সাপোর্ট টিকেট",
+                openNewTicket: "নতুন টিকেট খুলুন",
+                ticketDesc: "পেমেন্ট, অর্ডার বা অ্যাকাউন্ট সংক্রান্ত যেকোনো সমস্যায় টিকেট খুলুন।",
+                phoneLabel: "ফোন নম্বর *",
+                trxLabel: "ট্রানজেকশন আইডি",
+                problemLabel: "সমস্যাটা লিখুন *",
+                submitTicket: "টিকেট সাবমিট করুন",
+                addFundHeader: "অ্যাড ফান্ড (bKash / Nagad)",
+                addFundInfo: "টাকা পাঠিয়ে Sender Number ও TrxID সাবমিট করলে ব্যালেন্স যুক্ত হবে।",
+                submitFundReq: "ফান্ড রিকোয়েস্ট পাঠান",
+                myOrdersKeys: "আমার অর্ডার ও কি",
+                resetDesc: "Select a product and enter your key or order ID to request a reset. 🔑",
+                requestReset: "🔄 REQUEST RESET",
+                rewardsDesc: "নতুন মিশন ও রিওয়ার্ড আপডেটের জন্য টেলিগ্রামে যুক্ত থাকুন।",
+                spinDesc: "স্পিন ইভেন্ট চালু হলে এখান থেকে বোনাস রিওয়ার্ড পাবেন।",
+                spinNow: "স্পিন করুন",
+                navHome: "হোম",
+                navAddFund: "ফান্ড",
+                navReset: "রিসেট",
+                navMyKey: "আমার কি",
+                navAccount: "অ্যাকাউন্ট",
+                buyPackage: "প্যাকেজ কিনুন",
+                selectDurationPrice: "সময় ও প্রাইস সিলেক্ট করুন",
+                paymentMethods: "পেমেন্ট মাধ্যম",
+                fullNameLabel: "আপনার নাম",
+                emailLabel: "ইমেইল / জিমেইল",
+                passwordLabel: "পাসওয়ার্ড",
+                fileAndSetup: "ফাইল ও সেটআপ",
+                buyNow: "এখনই কিনুন",
+                stockOut: "স্টক শেষ"
+            },
+            hi: {
+                welcomeSub: "आप डिजिटल स्टोर में प्रवेश कर रहे हैं",
+                enterLatestPanel: "[ENTER THE LATEST PANEL]",
+                welcomeDesc: "नाम, ईमेल और पासवर्ड से अकाउंट बनाएं या लॉगिन करें।",
+                joinTelegram: "Join Telegram",
+                understood: "समझ गया",
+                appearanceTitle: "कलर और भाषा सेटिंग्स",
+                appearanceSubtitle: "बांग्लादेश, इंडिया, इंग्लिश और पाकिस्तान भाषा व कलर",
+                selectLanguage: "भाषा चुनें (BD / IN / EN / PK)",
+                selectAnyColor: "कलर बदलें (Pick Any Color)",
+                customColorLabel: "कोई भी कलर चुनें",
+                resetColor: "रीसेट",
+                saveAndClose: "सेव और लागू करें",
+                welcomeBack: "स्वागत है,",
+                colorAndLanguage: "कलर और भाषा",
+                welcomeTelegram: "वेलकम और टेलीग्राम",
+                myOrdersCodes: "मेरे ऑर्डर और कोड",
+                missionsRewards: "मिशन और रिवॉर्ड",
+                spinWin: "स्पिन और विन",
+                addFund: "ऐड फंड",
+                keyResetNow: "की रीसेट करें",
+                supportTicket: "सपोर्ट टिकट",
+                panelsPackages: "पैनल और पैकेज",
+                loginAccountBtn: "लॉगिन /<br class=\"sm:hidden\"> अकाउंट",
+                signUp: "साइन अप",
+                myBalanceLabel: "मेरा बैलेंस",
+                canBuyWithBalance: "• बैलेंस से खरीद सकते हैं",
+                addFundBtn: "+ ऐड फंड",
+                myKeyBtn: "मेरी की",
+                sideFastLogin: "तेज़<br>लॉगिन",
+                sideSecureSafe: "सुरक्षित<br>सिस्टम",
+                sideSupport247: "24/7<br>सपोर्ट",
+                authorizeAccess: "ऑथराइज़ एक्सेस",
+                loginToContinue: "जारी रखने के लिए लॉगिन करें",
+                registerNewAccount: "नया अकाउंट बनाएं",
+                dontHaveAccount: "अकाउंट नहीं है?",
+                alreadyHaveAccount: "पहले से अकाउंट है?",
+                createAccountTitle: "अकाउंट बनाएं",
+                createAccountSub: "(नाम, ईमेल, पासवर्ड)",
+                loginSubParens: "(ईमेल, पासवर्ड)",
+                loginNow: "लॉगिन करें",
+                createAccountBtn: "अकाउंट बनाएं (नाम, ईमेल, पासवर्ड)",
+                myBalanceAvailable: "मेरा बैलेंस (उपलब्ध)",
+                canBuyDirectly: "इस बैलेंस से सीधे पासवर्ड/की खरीद सकते हैं",
+                totalOrders: "कुल ऑर्डर",
+                totalSpent: "कुल खर्च",
+                buyWithBalance: "बैलेंस से खरीदें",
+                logout: "लॉगआउट",
+                supportTicketTitle: "सपोर्ट टिकट",
+                openNewTicket: "नया टिकट खोलें",
+                ticketDesc: "पेमेंट, ऑर्डर या अकाउंट से जुड़ी समस्या के लिए टिकट खोलें।",
+                phoneLabel: "फ़ोन नंबर *",
+                trxLabel: "ट्रांज़ैक्शन आईडी",
+                problemLabel: "समस्या लिखें *",
+                submitTicket: "टिकट सबमिट करें",
+                addFundHeader: "ऐड फंड (bKash / Nagad)",
+                addFundInfo: "पेमेंट करके Sender Number और TrxID सबमिट करें।",
+                submitFundReq: "फंड रिक्वेस्ट भेजें",
+                myOrdersKeys: "मेरे ऑर्डर और की",
+                resetDesc: "Select a product and enter your key or order ID to request a reset. 🔑",
+                requestReset: "🔄 REQUEST RESET",
+                rewardsDesc: "नए मिशन और रिवॉर्ड के लिए टेलीग्राम से जुड़ें।",
+                spinDesc: "स्पिन इवेंट शुरू होने पर बोनस रिवॉर्ड पाएं।",
+                spinNow: "स्पिन करें",
+                navHome: "होम",
+                navAddFund: "फंड",
+                navReset: "रीसेट",
+                navMyKey: "मेरी की",
+                navAccount: "अकाउंट",
+                buyPackage: "पैकेज खरीदें",
+                selectDurationPrice: "अवधि और कीमत चुनें",
+                paymentMethods: "पेमेंट माध्यम",
+                fullNameLabel: "पूरा नाम",
+                emailLabel: "ईमेल / जीमेल",
+                passwordLabel: "पासवर्ड",
+                fileAndSetup: "फ़ाइल और सेटअप",
+                buyNow: "अभी खरीदें",
+                stockOut: "स्टॉक समाप्त"
+            },
+            en: {
+                welcomeSub: "Welcome to the Digital Store",
+                enterLatestPanel: "[ENTER THE LATEST PANEL]",
+                welcomeDesc: "Create an account or login with Name, Email & Password.",
+                joinTelegram: "Join Telegram",
+                understood: "Got It",
+                appearanceTitle: "COLOR & LANGUAGE",
+                appearanceSubtitle: "Bangladesh, India, English & Pakistan language and color",
+                selectLanguage: "Select Language (BD / IN / EN / PK)",
+                selectAnyColor: "Change Color (Pick Any Color)",
+                customColorLabel: "Pick Any Color",
+                resetColor: "Reset",
+                saveAndClose: "SAVE & APPLY",
+                welcomeBack: "Welcome back,",
+                colorAndLanguage: "COLOR & LANGUAGE",
+                welcomeTelegram: "WELCOME & TELEGRAM",
+                myOrdersCodes: "MY ORDERS & CODES",
+                missionsRewards: "MISSIONS & REWARDS",
+                spinWin: "Spin & Win",
+                addFund: "ADD FUND",
+                keyResetNow: "KEY RESET NOW",
+                supportTicket: "SUPPORT TICKET",
+                panelsPackages: "PANELS & PACKAGES",
+                loginAccountBtn: "Login /<br class=\"sm:hidden\"> Account",
+                signUp: "Sign Up",
+                myBalanceLabel: "MY BALANCE",
+                canBuyWithBalance: "• Buyable with balance",
+                addFundBtn: "+ Add Fund",
+                myKeyBtn: "My Key",
+                sideFastLogin: "Fast<br>Login",
+                sideSecureSafe: "Secure<br>&amp; Safe",
+                sideSupport247: "24/7<br>Support",
+                authorizeAccess: "AUTHORIZE ACCESS",
+                loginToContinue: "Login to Continue",
+                registerNewAccount: "Register New Account",
+                dontHaveAccount: "Don’t have an account?",
+                alreadyHaveAccount: "Already have an account?",
+                createAccountTitle: "CREATE ACCOUNT",
+                createAccountSub: "(Name, Email, Password)",
+                loginSubParens: "(Email, Password)",
+                loginNow: "LOGIN NOW",
+                createAccountBtn: "CREATE ACCOUNT (Name, Email, Password)",
+                myBalanceAvailable: "MY BALANCE (AVAILABLE)",
+                canBuyDirectly: "Buy passwords/keys directly with your balance",
+                totalOrders: "TOTAL ORDERS",
+                totalSpent: "TOTAL SPENT",
+                buyWithBalance: "BUY WITH BALANCE",
+                logout: "Logout",
+                supportTicketTitle: "SUPPORT TICKET",
+                openNewTicket: "Open a New Ticket",
+                ticketDesc: "Submit a ticket for payment, order, or account issues.",
+                phoneLabel: "Phone Number *",
+                trxLabel: "Transaction ID",
+                problemLabel: "Describe Your Issue *",
+                submitTicket: "SUBMIT TICKET",
+                addFundHeader: "ADD FUND (bKash / Nagad)",
+                addFundInfo: "Send money and submit Sender Number & TrxID to add balance.",
+                submitFundReq: "SUBMIT FUND REQUEST",
+                myOrdersKeys: "MY ORDERS & KEYS",
+                resetDesc: "Select a product and enter your key or order ID to request a reset. 🔑",
+                requestReset: "🔄 REQUEST RESET",
+                rewardsDesc: "Join Telegram for new missions and rewards.",
+                spinDesc: "Collect bonus rewards when spin events open.",
+                spinNow: "SPIN NOW",
+                navHome: "Home",
+                navAddFund: "Add Fund",
+                navReset: "Reset",
+                navMyKey: "My Key",
+                navAccount: "Account",
+                buyPackage: "BUY PACKAGE",
+                selectDurationPrice: "Select Duration & Price",
+                paymentMethods: "Payment Methods",
+                fullNameLabel: "Full Name",
+                emailLabel: "Email / Gmail",
+                passwordLabel: "Password",
+                fileAndSetup: "FILE & SETUP",
+                buyNow: "BUY NOW",
+                stockOut: "STOCK OUT"
+            },
+            ur: {
+                welcomeSub: "آپ ڈیجیٹل اسٹور میں داخل ہو رہے ہیں",
+                enterLatestPanel: "[ENTER THE LATEST PANEL]",
+                welcomeDesc: "نام، ای میل اور پاس ورڈ کے ساتھ اکاؤنٹ بنائیں یا لاگ ان کریں۔",
+                joinTelegram: "Join Telegram",
+                understood: "سمجھ گیا",
+                appearanceTitle: "کلر اور زبان کی سیٹنگز",
+                appearanceSubtitle: "بنگلہ دیش، انڈیا، انگلش اور پاکستان زبان و کلر",
+                selectLanguage: "زبان منتخب کریں (BD / IN / EN / PK)",
+                selectAnyColor: "کلر تبدیل کریں (Pick Any Color)",
+                customColorLabel: "کوئی بھی کلر منتخب کریں",
+                resetColor: "ری سیٹ",
+                saveAndClose: "محفوظ اور لاگو کریں",
+                welcomeBack: "خوش آمدید،",
+                colorAndLanguage: "کلر اور زبان",
+                welcomeTelegram: "ویلکم اور ٹیلیگرام",
+                myOrdersCodes: "میرے آرڈرز اور کوڈز",
+                missionsRewards: "مشن اور انعامات",
+                spinWin: "اسپن اور جیتیں",
+                addFund: "ایڈ فنڈ",
+                keyResetNow: "کی ری سیٹ کریں",
+                supportTicket: "سپورٹ ٹکٹ",
+                panelsPackages: "پینلز اور پیکجز",
+                loginAccountBtn: "لاگ ان /<br class=\"sm:hidden\"> اکاؤنٹ",
+                signUp: "سائن اپ",
+                myBalanceLabel: "میرا بیلنس",
+                canBuyWithBalance: "• بیلنس سے خریدا جا سکتا ہے",
+                addFundBtn: "+ ایڈ فنڈ",
+                myKeyBtn: "میری کی",
+                sideFastLogin: "تیز<br>لاگ ان",
+                sideSecureSafe: "محفوظ<br>سسٹم",
+                sideSupport247: "24/7<br>سپورٹ",
+                authorizeAccess: "اتھرائز ایکسیس",
+                loginToContinue: "جاری رکھنے کے لیے لاگ ان کریں",
+                registerNewAccount: "نیا اکاؤنٹ بنائیں",
+                dontHaveAccount: "اکاؤنٹ نہیں ہے؟",
+                alreadyHaveAccount: "پہلے سے اکاؤنٹ موجود ہے؟",
+                createAccountTitle: "اکاؤنٹ بنائیں",
+                createAccountSub: "(نام، ای میل، پاس ورڈ)",
+                loginSubParens: "(ای میل، پاس ورڈ)",
+                loginNow: "لاگ ان کریں",
+                createAccountBtn: "اکاؤنٹ بنائیں (نام، ای میل، پاس ورڈ)",
+                myBalanceAvailable: "میرا بیلنس (دستیاب)",
+                canBuyDirectly: "اس بیلنس سے براہ راست پاس ورڈ/کی خریدیں",
+                totalOrders: "کل آرڈرز",
+                totalSpent: "کل خرچ",
+                buyWithBalance: "بیلنس سے خریدیں",
+                logout: "لاگ آؤٹ",
+                supportTicketTitle: "سپورٹ ٹکٹ",
+                openNewTicket: "نیا ٹکٹ کھولیں",
+                ticketDesc: "ادائیگی، آرڈر یا اکاؤنٹ کے مسائل کے لیے ٹکٹ جمع کروائیں۔",
+                phoneLabel: "فون نمبر *",
+                trxLabel: "ٹرانزیکشن آئی ڈی",
+                problemLabel: "مسئلہ لکھیں *",
+                submitTicket: "ٹکٹ جمع کروائیں",
+                addFundHeader: "ایڈ فنڈ (bKash / Nagad)",
+                addFundInfo: "رقم بھیج کر Sender Number اور TrxID جمع کروائیں۔",
+                submitFundReq: "فنڈ ریکویسٹ بھیجیں",
+                myOrdersKeys: "میرے آرڈرز اور کیز",
+                resetDesc: "Select a product and enter your key or order ID to request a reset. 🔑",
+                requestReset: "🔄 REQUEST RESET",
+                rewardsDesc: "نئے مشن اور انعامات کے لیے ٹیلیگرام جوائن کریں۔",
+                spinDesc: "اسپن ایونٹ شروع ہونے پر بونس انعامات حاصل کریں۔",
+                spinNow: "اسپن کریں",
+                navHome: "ہوم",
+                navAddFund: "فنڈ",
+                navReset: "ری سیٹ",
+                navMyKey: "میری کی",
+                navAccount: "اکاؤنٹ",
+                buyPackage: "پیکج خریدیں",
+                selectDurationPrice: "مدت اور قیمت منتخب کریں",
+                paymentMethods: "ادائیگی کے طریقے",
+                fullNameLabel: "پورا نام",
+                emailLabel: "ای میل / جی میل",
+                passwordLabel: "پاس ورڈ",
+                fileAndSetup: "فائل اور سیٹ اپ",
+                buyNow: "ابھی خریدیں",
+                stockOut: "اسٹاک ختم"
+            }
+        };
+
+        function hexToRgbTuple(hex) {
+            const clean = String(hex || '').replace('#', '').trim();
+            if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 34, g: 211, b: 238, hex: '#22d3ee' };
+            const num = parseInt(clean, 16);
+            return {
+                r: (num >> 16) & 255,
+                g: (num >> 8) & 255,
+                b: num & 255,
+                hex: '#' + clean.toLowerCase()
+            };
+        }
+
+        function getAppearanceSettings() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(APPEARANCE_KEY) || 'null');
+                if (raw) {
+                    const validLang = TRANSLATIONS[raw.lang] ? raw.lang : 'bn';
+                    return { color: raw.color || '#22d3ee', lang: validLang };
+                }
+            } catch (_) {}
+            return { color: '#22d3ee', lang: 'bn' };
+        }
+
+        function saveAppearanceSettings(app) {
+            localStorage.setItem(APPEARANCE_KEY, JSON.stringify(app));
+        }
+
+        function getText(key) {
+            const app = getAppearanceSettings();
+            const dict = TRANSLATIONS[app.lang] || TRANSLATIONS.bn;
+            return dict[key] || TRANSLATIONS.en[key] || TRANSLATIONS.bn[key] || key;
+        }
+
+        function applyLanguageToDom(langCode) {
+            const cleanLang = TRANSLATIONS[langCode] ? langCode : 'bn';
+            document.documentElement.lang = cleanLang;
+            document.documentElement.dir = 'ltr';
+
+            const langSelect = document.getElementById('languageSelectModal');
+            if (langSelect) langSelect.value = cleanLang;
+
+            const hdrBadge = document.getElementById('headerLangBadge');
+            if (hdrBadge) hdrBadge.innerText = cleanLang.toUpperCase();
+
+            const drawerPill = document.getElementById('drawerLangPill');
+            if (drawerPill) drawerPill.innerText = cleanLang.toUpperCase();
+
+            const modalBadge = document.getElementById('activeLangCodeBadge');
+            if (modalBadge) modalBadge.innerText = cleanLang.toUpperCase();
+
+            const dict = TRANSLATIONS[cleanLang] || TRANSLATIONS.bn;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k]) el.innerHTML = dict[k];
+            });
+
+            setQuickRegisterMode(quickRegisterMode);
+        }
+
+        function applyThemeColor(hexInput) {
+            const rgbObj = hexToRgbTuple(hexInput);
+            const app = getAppearanceSettings();
+            app.color = rgbObj.hex;
+            saveAppearanceSettings(app);
+
+            document.documentElement.style.setProperty('--theme-accent', rgbObj.hex);
+            document.documentElement.style.setProperty('--theme-accent-rgb', `${rgbObj.r}, ${rgbObj.g}, ${rgbObj.b}`);
+
+            const picker = document.getElementById('customColorPicker');
+            const hexInp = document.getElementById('customHexInput');
+            const hexBadge = document.getElementById('currentHexBadge');
+            if (picker && document.activeElement !== picker) picker.value = rgbObj.hex;
+            if (hexInp && document.activeElement !== hexInp) hexInp.value = rgbObj.hex;
+            if (hexBadge) hexBadge.innerText = rgbObj.hex.toUpperCase();
+
+            renderPackages();
+        }
+
+        function resetDefaultColor() {
+            applyThemeColor('#22d3ee');
+        }
+
+        function setSiteLanguage(langCode) {
+            const app = getAppearanceSettings();
+            app.lang = TRANSLATIONS[langCode] ? langCode : 'bn';
+            saveAppearanceSettings(app);
+            applyLanguageToDom(app.lang);
+            renderPackages();
+            renderNavAuth();
+            renderAccount();
+        }
+
+        function openAppearanceModal() {
+            const app = getAppearanceSettings();
+            applyThemeColor(app.color);
+            applyLanguageToDom(app.lang);
+            applyButterflyState();
+            document.getElementById('appearanceModal').classList.remove('hidden');
+        }
+
+        function closeAppearanceModal() {
+            document.getElementById('appearanceModal').classList.add('hidden');
+        }
+
+        function getOwnerMeta() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(OWNER_DIGEST_KEY) || 'null');
+                if (raw && raw.digest) {
+                    return {
+                        name: String(raw.name || _DEF_OWNER_NAME).trim() || _DEF_OWNER_NAME,
+                        digest: String(raw.digest).trim()
+                    };
+                }
+            } catch (_) {}
+            return { name: _DEF_OWNER_NAME, digest: _DEF_OWNER_DIGEST };
+        }
+
+        function updateOwnerMeta(newName, newEmail, newPass) {
+            const cleanName = String(newName || '').trim() || _DEF_OWNER_NAME;
+            const cleanEmail = String(newEmail || '').trim();
+            const cleanPass = String(newPass || '').trim();
+            if (!cleanEmail || !cleanPass) return false;
+
+            const newDigest = _credDigest(cleanEmail, cleanPass);
+            localStorage.setItem(OWNER_DIGEST_KEY, JSON.stringify({
+                name: cleanName,
+                digest: newDigest
+            }));
+
+            let ownerUser = state.users.find(u => u.role === 'Owner');
+            if (!ownerUser) {
+                ownerUser = { name: cleanName, email: cleanEmail, passHash: _fastHash(cleanPass), role: 'Owner', balance: 0, joined: "Nov 2026" };
+                state.users.unshift(ownerUser);
+            } else {
+                ownerUser.name = cleanName;
+                ownerUser.email = cleanEmail;
+                ownerUser.passHash = _fastHash(cleanPass);
+                delete ownerUser.pass;
+                ownerUser.role = 'Owner';
+            }
+
+            if (activeEmail) {
+                activeEmail = cleanEmail;
+                localStorage.setItem(OWNER_SESSION_KEY, "1");
+            }
+            return true;
+        }
+
+        const DEFAULT_OPTIONS = [
+            { label: "1 Hour", price: 25 },
+            { label: "5 Hours", price: 50 },
+            { label: "1 Day", price: 100 },
+            { label: "2 Days", price: 180 },
+            { label: "3 Days", price: 300 },
+            { label: "7 Days", price: 500 },
+            { label: "15 Days", price: 800 },
+            { label: "30 Days", price: 1200 }
+        ];
+
+        const initOwnerMeta = getOwnerMeta();
+
+        let state;
+        try {
+            state = JSON.parse(localStorage.getItem(STORE_DATA_KEY)) || null;
+        } catch (_) {
+            state = null;
+        }
+
+        if (!state || typeof state !== 'object') {
+            state = {
+                settings: { siteName: "MAHABUB 444", logoUrl: "" },
+                users: [{ name: initOwnerMeta.name, email: "owner@shadowmods.local", passHash: _fastHash("82928292"), role: 'Owner', balance: 0, joined: "Nov 2026" }],
+                panels: [
+                    { id: 1, name: "WIRE EXTERNAL", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+                    { id: 2, name: "CLIENT-NON", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+                    { id: 3, name: "REZZX MOD", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+                    { id: 4, name: "MOD APK MOD", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+                    { id: 5, name: "ON PRO - ROOT", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+                    { id: 6, name: "ANGRY ROOT", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] }
+                ],
+                orders: [],
+                tickets: [],
+                resetLogs: {},
+                isRegisterMode: false,
+                selectedPanelForBuy: null
+            };
+        }
+
+        state.settings = state.settings || { siteName: "MAHABUB 444", logoUrl: "" };
+        state.users = Array.isArray(state.users) ? state.users : [{ name: initOwnerMeta.name, email: "owner@shadowmods.local", passHash: _fastHash("82928292"), role: 'Owner', balance: 0, joined: "Nov 2026" }];
+        state.panels = Array.isArray(state.panels) && state.panels.length ? state.panels : [
+            { id: 1, name: "WIRE EXTERNAL", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+            { id: 2, name: "CLIENT-NON", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+            { id: 3, name: "REZZX MOD", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+            { id: 4, name: "MOD APK MOD", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+            { id: 5, name: "ON PRO - ROOT", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] },
+            { id: 6, name: "ANGRY ROOT", options: [...DEFAULT_OPTIONS], img: "", setupUrl: "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] }
+        ];
+        state.orders = Array.isArray(state.orders) ? state.orders : [];
+        state.tickets = Array.isArray(state.tickets) ? state.tickets : [];
+        state.resetLogs = state.resetLogs && typeof state.resetLogs === 'object' ? state.resetLogs : {};
+
+        let activeEmail = null;
+        if (localStorage.getItem(OWNER_SESSION_KEY) === "1") {
+            const existingOwner = state.users.find(u => u.role === 'Owner');
+            activeEmail = existingOwner ? existingOwner.email : "owner@shadowmods.local";
+        } else if (sessionStorage.getItem(USER_SESSION_KEY)) {
+            activeEmail = sessionStorage.getItem(USER_SESSION_KEY);
+        }
+
+        function normalizePanelOptions(p) {
+            if (p && Array.isArray(p.options) && p.options.length > 0) {
+                const parsed = p.options
+                    .map(opt => ({
+                        label: String((opt && opt.label) || '').trim() || "1 Day",
+                        price: Number(opt && opt.price) || 50
+                    }))
+                    .filter(opt => opt.price > 0);
+                if (parsed.length) return parsed;
+            }
+            if (p && Array.isArray(p.prices) && p.prices.length > 0) {
+                return p.prices.map((pr, idx) => ({
+                    label: DEFAULT_OPTIONS[idx] ? DEFAULT_OPTIONS[idx].label : `${idx + 1} Day`,
+                    price: Number(pr) || 50
+                }));
+            }
+            return [...DEFAULT_OPTIONS];
+        }
+
+        state.users = state.users.map(u => {
+            const migratedHash = u.passHash || _fastHash(u.pass || '');
+            const cleanUser = { ...u, name: u.name || (u.email || 'user').split('@')[0].toUpperCase(), passHash: migratedHash, balance: Number(u.balance) || 0, joined: u.joined || "Nov 2026" };
+            delete cleanUser.pass;
+            return cleanUser;
+        });
+
+        function optionStockId(label) {
+            return String(label || '1 Day').trim().toLowerCase();
+        }
+
+        function getOptionStock(panel, label) {
+            if (!panel) return [];
+            if (!panel.optionKeyStock || typeof panel.optionKeyStock !== 'object' || Array.isArray(panel.optionKeyStock)) panel.optionKeyStock = {};
+            const id = optionStockId(label);
+            if (!Array.isArray(panel.optionKeyStock[id])) panel.optionKeyStock[id] = [];
+            return panel.optionKeyStock[id];
+        }
+
+        state.panels = state.panels.map(p => {
+            const stockArr = Array.isArray(p.keyStock) ? p.keyStock.map(k => String(k).trim()).filter(Boolean) : [];
+            const options = normalizePanelOptions(p);
+            const optionKeyStock = p.optionKeyStock && typeof p.optionKeyStock === 'object' && !Array.isArray(p.optionKeyStock) ? { ...p.optionKeyStock } : {};
+            // Legacy panel-wide keys are safely migrated to the first duration.
+            const firstId = optionStockId(options[0]?.label || '1 Day');
+            if (stockArr.length && !Array.isArray(optionKeyStock[firstId])) optionKeyStock[firstId] = stockArr;
+            else if (stockArr.length && Array.isArray(optionKeyStock[firstId])) optionKeyStock[firstId] = [...optionKeyStock[firstId], ...stockArr];
+            return { ...p, options, optionKeyStock, setupUrl: p.setupUrl || "https://t.me/+NTSn-rZcQK80YTA1", keyStock: [] };
+        });
+
+        function populateResetProductSelect() {
+            const select = document.getElementById('resetProductSelect');
+            if (!select) return;
+            const prevVal = select.value;
+            if (!state.panels || state.panels.length === 0) {
+                select.innerHTML = `<option value="GENERAL">GENERAL PRODUCT</option>`;
+                return;
+            }
+            select.innerHTML = state.panels.map(p => `<option value="${String(p.name || '').replace(/"/g, '&quot;')}">${p.name}</option>`).join('');
+            if (prevVal && state.panels.some(p => p.name === prevVal)) {
+                select.value = prevVal;
+            }
+        }
+
+        function getSelectedResetProduct() {
+            const select = document.getElementById('resetProductSelect');
+            if (select && select.value) return select.value.trim();
+            return state.panels[0]?.name || 'GENERAL PRODUCT';
+        }
+
+        function buildResetBucketKey(productName, keyCode) {
+            const prod = String(productName || 'GENERAL').trim().toLowerCase();
+            const code = String(keyCode || '').trim().toLowerCase();
+            return `${prod}::${code}`;
+        }
+
+        function getPasswordResetEntry(keyCode, nowTs = Date.now(), productName = '') {
+            const chosenProd = productName || getSelectedResetProduct();
+            const bucketKey = buildResetBucketKey(chosenProd, keyCode);
+            const legacyKey = String(keyCode || '').trim().toLowerCase();
+            if (!String(keyCode || '').trim()) {
+                return { timestamps: [], usedToday: 0, remaining: MAX_DAILY_RESETS };
+            }
+            const rawList = Array.isArray(state.resetLogs[bucketKey])
+                ? state.resetLogs[bucketKey]
+                : (Array.isArray(state.resetLogs[legacyKey]) ? state.resetLogs[legacyKey] : []);
+            const validTimestamps = rawList.filter(ts => (nowTs - Number(ts)) < ONE_DAY_MS);
+            state.resetLogs[bucketKey] = validTimestamps;
+            const usedToday = validTimestamps.length;
+            const remaining = Math.max(0, MAX_DAILY_RESETS - usedToday);
+            return { timestamps: validTimestamps, usedToday, remaining };
+        }
+
+        function recordPasswordReset(keyCode, nowTs = Date.now(), productName = '') {
+            const chosenProd = productName || getSelectedResetProduct();
+            const bucketKey = buildResetBucketKey(chosenProd, keyCode);
+            if (!String(keyCode || '').trim()) return false;
+            const entry = getPasswordResetEntry(keyCode, nowTs, chosenProd);
+            if (entry.remaining <= 0) return false;
+            entry.timestamps.push(nowTs);
+            state.resetLogs[bucketKey] = entry.timestamps;
+            saveState();
+            return true;
+        }
+
+        function updateResetQuotaPreview() {
+            const badge = document.getElementById('resetQuotaBadge');
+            const inp = document.getElementById('resetKeyInput');
+            if (!badge) return;
+            const val = inp ? inp.value.trim() : '';
+            const prodName = getSelectedResetProduct();
+            if (!val) {
+                badge.innerText = `3/3 Left 🎯`;
+                return;
+            }
+            const info = getPasswordResetEntry(val, Date.now(), prodName);
+            badge.innerText = `${info.remaining}/${MAX_DAILY_RESETS} Left 🎯`;
+        }
+
+        function clearResetTimers() {
+            if (resetTimerHandle) {
+                clearTimeout(resetTimerHandle);
+                resetTimerHandle = null;
+            }
+            if (resetCountdownInterval) {
+                clearInterval(resetCountdownInterval);
+                resetCountdownInterval = null;
+            }
+        }
+
+        function resetKeyResetView() {
+            clearResetTimers();
+            populateResetProductSelect();
+            const form = document.getElementById('keyResetForm');
+            const spinBox = document.getElementById('resetSpinningBox');
+            const successBox = document.getElementById('resetSuccessBox');
+            const blockedBox = document.getElementById('resetLimitBlockedBox');
+            const inp = document.getElementById('resetKeyInput');
+            if (form) form.classList.remove('hidden');
+            if (spinBox) spinBox.classList.add('hidden');
+            if (successBox) successBox.classList.add('hidden');
+            if (blockedBox) blockedBox.classList.add('hidden');
+            if (inp) inp.value = '';
+            updateResetQuotaPreview();
+        }
+
+        function copyResetKeyResult(btnEl) {
+            if (!lastResetKeyCode) return;
+            const origHtml = btnEl.dataset.origHtml || btnEl.innerHTML;
+            btnEl.dataset.origHtml = origHtml;
+            const done = () => {
+                btnEl.innerHTML = `<i class="fas fa-check"></i><span>Copied! 🎉</span>`;
+                setTimeout(() => { btnEl.innerHTML = origHtml; }, 1500);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(lastResetKeyCode).then(done).catch(() => {
+                    const ta = document.createElement('textarea');
+                    ta.value = lastResetKeyCode;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (_) {}
+                    document.body.removeChild(ta);
+                    done();
+                });
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = lastResetKeyCode;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta);
+                done();
+            }
+        }
+
+        function submitKeyReset(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            const inp = document.getElementById('resetKeyInput');
+            const keyCode = inp ? inp.value.trim() : '';
+            const prodName = getSelectedResetProduct();
+            if (!keyCode) return;
+
+            clearResetTimers();
+
+            const form = document.getElementById('keyResetForm');
+            const spinBox = document.getElementById('resetSpinningBox');
+            const successBox = document.getElementById('resetSuccessBox');
+            const blockedBox = document.getElementById('resetLimitBlockedBox');
+            const blockedDetail = document.getElementById('resetBlockedDetail');
+
+            const checkInfo = getPasswordResetEntry(keyCode, Date.now(), prodName);
+            if (checkInfo.remaining <= 0) {
+                if (form) form.classList.add('hidden');
+                if (spinBox) spinBox.classList.add('hidden');
+                if (successBox) successBox.classList.add('hidden');
+                if (blockedDetail) {
+                    blockedDetail.innerText = `⚠️ Key "${keyCode}" for ${prodName} has already been reset 3 times today. Please try again after 24 hours. ⏳`;
+                }
+                if (blockedBox) blockedBox.classList.remove('hidden');
+                updateResetQuotaPreview();
+                return;
+            }
+
+            if (form) form.classList.add('hidden');
+            if (successBox) successBox.classList.add('hidden');
+            if (blockedBox) blockedBox.classList.add('hidden');
+
+            let leftSec = RESET_WAIT_SECONDS;
+            const secEl = document.getElementById('resetCountdownSec');
+            const spinCodeLabel = document.getElementById('resetSpinningCodeLabel');
+            const successMsgEl = document.getElementById('resetSuccessMessageText');
+            const successMetaEl = document.getElementById('resetSuccessKeyMeta');
+
+            if (secEl) secEl.innerText = String(leftSec);
+            if (spinCodeLabel) spinCodeLabel.innerText = `📦 ${prodName} • 🔑 Key: ${keyCode}`;
+            if (spinBox) spinBox.classList.remove('hidden');
+
+            resetCountdownInterval = setInterval(() => {
+                leftSec = Math.max(0, leftSec - 1);
+                if (secEl) secEl.innerText = String(leftSec);
+            }, 1000);
+
+            resetTimerHandle = setTimeout(() => {
+                clearResetTimers();
+                const ok = recordPasswordReset(keyCode, Date.now(), prodName);
+                if (!ok) {
+                    if (spinBox) spinBox.classList.add('hidden');
+                    if (blockedBox) blockedBox.classList.remove('hidden');
+                    updateResetQuotaPreview();
+                    return;
+                }
+
+                lastResetKeyCode = keyCode;
+                const updatedInfo = getPasswordResetEntry(keyCode, Date.now(), prodName);
+                state.tickets.unshift({
+                    id: Date.now(),
+                    user: user ? user.email : 'Guest',
+                    type: 'KEY RESET REPORT',
+                    phone: prodName,
+                    trx: keyCode,
+                    msg: `[${prodName}] Reset (${updatedInfo.usedToday}/${MAX_DAILY_RESETS} today): ${keyCode} — ${KEY_RESET_SUCCESS_MSG}`
+                });
+                saveState();
+                renderAdminDashboard();
+                updateResetQuotaPreview();
+
+                if (spinBox) spinBox.classList.add('hidden');
+                if (successMsgEl) successMsgEl.innerText = KEY_RESET_SUCCESS_MSG;
+                if (successMetaEl) {
+                    successMetaEl.innerText = `📦 ${prodName} • 🔑 Key / Password: ${keyCode} • 📊 Today's Reset: ${updatedInfo.usedToday}/${MAX_DAILY_RESETS}`;
+                }
+                if (successBox) successBox.classList.remove('hidden');
+            }, RESET_WAIT_SECONDS * 1000);
+        }
+
+        function copyTextToClipboard(text, btnEl) {
+            const val = String(text || '').trim();
+            if (!val) return;
+            const showCopiedFeedback = () => {
+                if (!btnEl) return;
+                const origHtml = btnEl.dataset.origHtml || btnEl.innerHTML;
+                btnEl.dataset.origHtml = origHtml;
+                btnEl.innerHTML = `<i class="fas fa-check"></i><span>Copied!</span>`;
+                setTimeout(() => { btnEl.innerHTML = origHtml; }, 1500);
+            };
+            const fallbackCopy = () => {
+                const ta = document.createElement('textarea');
+                ta.value = val;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta);
+                showCopiedFeedback();
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(val).then(showCopiedFeedback).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        function updateOwnerCredentialsForm(e) {
+            e.preventDefault();
+            if (!isOwnerAccount(getCurrentUser())) return;
+            const newName = document.getElementById('editOwnerName').value.trim();
+            const newEmail = document.getElementById('editOwnerEmail').value.trim();
+            const newPass = document.getElementById('editOwnerPass').value.trim();
+            if (!newEmail || !newPass) return;
+            if (updateOwnerMeta(newName, newEmail, newPass)) {
+                saveState();
+                initApp();
+                alert('Owner credentials updated.');
+            }
+        }
+
+        function openRegisteredUsersSection() {
+            if (!isOwnerAccount(getCurrentUser())) return;
+            switchTab('admin');
+            const sec = document.getElementById('registeredUsersSection');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function claimStockedKeyOnly(panel, optionLabel) {
+            const stock = getOptionStock(panel, optionLabel);
+            if (!stock.length) return null;
+            return stock.shift();
+        }
+
+        function parseBulkKeys(rawText) {
+            return String(rawText || '').split(/[\n,]+/).map(k => k.trim()).filter(Boolean);
+        }
+
+        function populateStockPanelDropdown() {
+            const select = document.getElementById('stockPanelSelect');
+            if (!select) return;
+            const prevVal = select.value;
+            select.innerHTML = state.panels.map(p => {
+                const total = normalizePanelOptions(p).reduce((n, opt) => n + getOptionStock(p, opt.label).length, 0);
+                const statusTxt = total > 0 ? `${total} keys total` : `STOCK OUT (0 keys)`;
+                return `<option value="${p.id}">${p.name} (${statusTxt})</option>`;
+            }).join('');
+            if (prevVal && state.panels.some(p => String(p.id) === String(prevVal))) select.value = prevVal;
+            loadSelectedPanelStock();
+        }
+
+        function loadSelectedPanelStock() {
+            const select = document.getElementById('stockPanelSelect');
+            const optionSelect = document.getElementById('stockOptionSelect');
+            const textarea = document.getElementById('stockKeysTextarea');
+            const badge = document.getElementById('stockCountBadge');
+            if (!select || !optionSelect || !textarea || !badge) return;
+            const panel = state.panels.find(p => String(p.id) === String(select.value));
+            if (!panel) { optionSelect.innerHTML = ''; textarea.value = ''; badge.innerText = '0 Keys in Stock'; return; }
+            const opts = normalizePanelOptions(panel);
+            const prevOption = optionSelect.value;
+            optionSelect.innerHTML = opts.map(opt => `<option value="${String(opt.label).replace(/"/g, '&quot;')}">${opt.label}</option>`).join('');
+            if (prevOption && opts.some(o => o.label === prevOption)) optionSelect.value = prevOption;
+            const keys = getOptionStock(panel, optionSelect.value || opts[0].label);
+            textarea.value = keys.join('\n');
+            badge.innerText = keys.length > 0 ? `${keys.length} Keys in Stock (${optionSelect.value})` : `STOCK OUT (0 Keys — ${optionSelect.value})`;
+        }
+
+        function saveKeyStockForm(e) {
+            e.preventDefault();
+            if (!isOwnerAccount(getCurrentUser())) return;
+            const select = document.getElementById('stockPanelSelect');
+            const optionSelect = document.getElementById('stockOptionSelect');
+            const textarea = document.getElementById('stockKeysTextarea');
+            const panel = state.panels.find(p => String(p.id) === String(select.value));
+            if (!panel || !optionSelect.value) return;
+            panel.optionKeyStock = panel.optionKeyStock || {};
+            panel.optionKeyStock[optionStockId(optionSelect.value)] = parseBulkKeys(textarea.value);
+            saveState();
+            renderPackages();
+            renderAdminDashboard();
+            alert(`${getOptionStock(panel, optionSelect.value).length} keys saved for "${panel.name} — ${optionSelect.value}".`);
+        }
+
+        function openKeyStockSection() {
+            if (!isOwnerAccount(getCurrentUser())) return;
+            switchTab('admin');
+            document.getElementById('autoKeyStockCard')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderOptionRows(optionsArr) {
+            const container = document.getElementById('optionRowsContainer');
+            if (!container) return;
+            const rows = Array.isArray(optionsArr) && optionsArr.length ? optionsArr : DEFAULT_OPTIONS;
+            container.innerHTML = rows.map((opt) => `
+                <div class="flex items-center gap-1.5 option-row">
+                    <input type="text" value="${String(opt.label || '').replace(/"/g, '&quot;')}" placeholder="1 Hour or 1 Day" class="opt-label flex-1 bg-[#0e1626] border theme-border rounded-xl px-2.5 py-2 text-white text-xs">
+                    <input type="number" min="1" value="${Number(opt.price) || ''}" placeholder="Price ৳" class="opt-price w-24 bg-[#0e1626] border theme-border rounded-xl px-2.5 py-2 text-white text-xs">
+                    <button type="button" onclick="removeOptionRow(this)" class="w-8 h-8 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 flex items-center justify-center shrink-0">
+                        <i class="fas fa-times text-[11px]"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addOptionRow(label = '', price = '') {
+            const container = document.getElementById('optionRowsContainer');
+            if (!container) return;
+            const div = document.createElement('div');
+            div.className = "flex items-center gap-1.5 option-row";
+            div.innerHTML = `
+                <input type="text" value="${String(label).replace(/"/g, '&quot;')}" placeholder="1 Hour or 1 Day" class="opt-label flex-1 bg-[#0e1626] border theme-border rounded-xl px-2.5 py-2 text-white text-xs">
+                <input type="number" min="1" value="${price}" placeholder="Price ৳" class="opt-price w-24 bg-[#0e1626] border theme-border rounded-xl px-2.5 py-2 text-white text-xs">
+                <button type="button" onclick="removeOptionRow(this)" class="w-8 h-8 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 flex items-center justify-center shrink-0">
+                    <i class="fas fa-times text-[11px]"></i>
+                </button>
+            `;
+            container.appendChild(div);
+        }
+
+        function removeOptionRow(btn) {
+            const container = document.getElementById('optionRowsContainer');
+            if (!container || container.querySelectorAll('.option-row').length <= 1) return;
+            btn.parentElement.remove();
+        }
+
+        function applyHourDayPreset() {
+            renderOptionRows([
+                { label: "1 Hour", price: 25 },
+                { label: "5 Hours", price: 50 },
+                { label: "12 Hours", price: 80 },
+                { label: "1 Day", price: 120 },
+                { label: "2 Days", price: 220 },
+                { label: "3 Days", price: 320 },
+                { label: "7 Days", price: 550 },
+                { label: "30 Days", price: 1200 }
+            ]);
+        }
+
+        function collectOptionRowsFromForm() {
+            const rows = document.querySelectorAll('#optionRowsContainer .option-row');
+            const parsed = [];
+            rows.forEach((row, idx) => {
+                const lbl = row.querySelector('.opt-label').value.trim();
+                const pr = Number(row.querySelector('.opt-price').value);
+                if (pr > 0) parsed.push({ label: lbl || `${idx + 1} Day`, price: pr });
+            });
+            return parsed.length ? parsed : [{ label: "1 Day", price: 50 }];
+        }
+
+        function openWelcomeInterface() {
+            document.getElementById('welcomeInterfaceModal').classList.remove('hidden');
+        }
+
+        function closeWelcomeInterface(remember) {
+            document.getElementById('welcomeInterfaceModal').classList.add('hidden');
+            if (remember) sessionStorage.setItem('shadowWelcomeSeen', '1');
+        }
+
+        function isOwnerAccount(user) {
+            return Boolean(user && user.role === 'Owner');
+        }
+
+        function setActiveSession(email, isOwner = false) {
+            activeEmail = email || null;
+            if (!activeEmail) {
+                localStorage.removeItem(OWNER_SESSION_KEY);
+                sessionStorage.removeItem(USER_SESSION_KEY);
+                return;
+            }
+            if (isOwner) {
+                localStorage.setItem(OWNER_SESSION_KEY, "1");
+                sessionStorage.removeItem(USER_SESSION_KEY);
+            } else {
+                sessionStorage.setItem(USER_SESSION_KEY, activeEmail);
+                localStorage.removeItem(OWNER_SESSION_KEY);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORE_DATA_KEY, JSON.stringify(state));
+            } catch (_) {}
+        }
+
+        function getCurrentUser() {
+            if (!activeEmail) return null;
+            return state.users.find(u => u.email.toLowerCase() === activeEmail.toLowerCase()) || null;
+        }
+
+        function safeRun(fn) {
+            try {
+                fn();
+            } catch (err) {
+                console.error('UI render guard:', err);
+            }
+        }
+
+        function initApp() {
+            const app = getAppearanceSettings();
+            safeRun(() => applyThemeColor(app.color));
+            safeRun(() => applyLanguageToDom(app.lang));
+            safeRun(() => applyButterflyState());
+
+            safeRun(() => {
+                if (!sessionStorage.getItem('shadowWelcomeSeen')) {
+                    openWelcomeInterface();
+                } else {
+                    document.getElementById('welcomeInterfaceModal').classList.add('hidden');
+                }
+            });
+
+            safeRun(() => renderOptionRows(DEFAULT_OPTIONS));
+            safeRun(() => applySettings());
+            safeRun(() => populateResetProductSelect());
+            safeRun(() => renderNavAuth());
+            safeRun(() => renderPackages());
+            safeRun(() => renderOrders());
+            safeRun(() => renderAccount());
+            safeRun(() => renderTickets());
+            safeRun(() => renderAdminDashboard());
+            safeRun(() => updateResetQuotaPreview());
+        }
+
+        function applySettings() {
+            const s = state.settings || { siteName: "MAHABUB 444" };
+            document.getElementById('headerSiteName').innerText = s.siteName;
+            document.getElementById('panelMainTitle').innerText = s.siteName;
+        }
+
+        function triggerGalleryUpload() {
+            document.getElementById('globalImageSelector').click();
+        }
+
+        function handleLogoGallerySelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    state.settings.logoUrl = e.target.result;
+                    saveState();
+                    applySettings();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handlePanelBannerSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('newPanelImg').value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('hidden');
+        }
+
+        function switchTab(tabId) {
+            const views = ['storeView', 'loginView', 'accountView', 'supportView', 'addfundView', 'ordersView', 'resetView', 'rewardsView', 'spinView', 'adminView'];
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            if (tabId === 'account' && !getCurrentUser()) {
+                setQuickRegisterMode(false);
+                document.getElementById('loginView').classList.remove('hidden');
+            } else if (tabId === 'admin') {
+                const u = getCurrentUser();
+                if (!isOwnerAccount(u)) {
+                    setQuickRegisterMode(false);
+                    document.getElementById('loginView').classList.remove('hidden');
+                    return;
+                }
+                document.getElementById('adminView').classList.remove('hidden');
+            } else {
+                const target = document.getElementById(tabId + 'View');
+                if (target) target.classList.remove('hidden');
+                else document.getElementById('storeView').classList.remove('hidden');
+            }
+
+            if (tabId === 'reset') {
+                resetKeyResetView();
+            }
+
+            ['store', 'addfund', 'reset', 'orders', 'account'].forEach(key => {
+                const btn = document.getElementById('bnav-' + key);
+                if (!btn) return;
+                if (key === tabId) {
+                    btn.className = "flex flex-col items-center justify-center py-1.5 rounded-2xl theme-btn-soft theme-text";
+                } else {
+                    btn.className = "flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-white";
+                }
+            });
+
+            safeRun(() => renderAccount());
+            safeRun(() => renderOrders());
+            safeRun(() => renderTickets());
+            safeRun(() => renderAdminDashboard());
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openAddPackageSection() {
+            if (!isOwnerAccount(getCurrentUser())) return;
+            switchTab('admin');
+            document.getElementById('addPackageCard')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openSendMoneySection() {
+            if (!isOwnerAccount(getCurrentUser())) return;
+            switchTab('admin');
+            document.getElementById('ownerSendMoneyCard')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderNavAuth() {
+            const user = getCurrentUser();
+            const adminDrawer = document.getElementById('adminDrawerActions');
+            const balBadge = document.getElementById('headerBalBadge');
+            const storeMyBalance = document.getElementById('storeMyBalance');
+            const dName = document.getElementById('drawerUserName');
+            const dEmail = document.getElementById('drawerUserEmail');
+            const dAuthBtn = document.getElementById('drawerAuthActionBtn');
+            const storeAuthText = document.getElementById('storeTopAuthText');
+            const drawerUsersCount = document.getElementById('drawerUsersCountBadge');
+
+            if (drawerUsersCount) drawerUsersCount.innerText = state.users.length;
+
+            if (user) {
+                const bal = Number(user.balance) || 0;
+                balBadge.innerText = bal + '৳';
+                if (storeMyBalance) storeMyBalance.innerText = bal;
+                const displayName = (user.name || user.email.split('@')[0]).toUpperCase();
+                dName.innerText = displayName;
+                dEmail.innerText = user.email;
+                dAuthBtn.innerHTML = `<i class="fas fa-sign-out-alt w-4"></i><span>LOGOUT</span>`;
+                storeAuthText.innerHTML = `${displayName}<br class="sm:hidden"> (${bal}৳)`;
+                if (isOwnerAccount(user)) adminDrawer.classList.remove('hidden');
+                else adminDrawer.classList.add('hidden');
+            } else {
+                balBadge.innerText = '0৳';
+                if (storeMyBalance) storeMyBalance.innerText = '0';
+                dName.innerText = 'GUEST USER';
+                dEmail.innerText = 'Not logged in';
+                dAuthBtn.innerHTML = `<i class="fas fa-sign-in-alt w-4"></i><span>LOGIN</span>`;
+                storeAuthText.innerHTML = getText('loginAccountBtn');
+                adminDrawer.classList.add('hidden');
+            }
+        }
+
+        function handleDrawerAuthClick() {
+            toggleSidebar();
+            if (getCurrentUser()) logout();
+            else switchTab('login');
+        }
+
+        function tryOwnerLogin(emailInput, passInput) {
+            const meta = getOwnerMeta();
+            const cleanEmail = String(emailInput || '').trim();
+            const cleanPass = String(passInput || '').trim();
+            if (_credDigest(cleanEmail, cleanPass) === meta.digest) {
+                let owner = state.users.find(u => u.role === 'Owner');
+                if (!owner) {
+                    owner = { name: meta.name, email: cleanEmail, passHash: _fastHash(cleanPass), role: 'Owner', balance: 0, joined: "Nov 2026" };
+                    state.users.unshift(owner);
+                } else {
+                    owner.email = cleanEmail;
+                    owner.passHash = _fastHash(cleanPass);
+                    owner.role = 'Owner';
+                }
+                setActiveSession(owner.email, true);
+                saveState();
+                initApp();
+                switchTab('admin');
+                return true;
+            }
+            return false;
+        }
+
+        function handleQuickAuth(e) {
+            e.preventDefault();
+            const uInput = document.getElementById('quickUser').value.trim();
+            const pInput = document.getElementById('quickPass').value.trim();
+
+            if (quickRegisterMode) {
+                const nameInput = document.getElementById('quickName').value.trim();
+                if (!nameInput) return alert('Name required.');
+                if (state.users.some(u => u.email.toLowerCase() === uInput.toLowerCase())) {
+                    return alert('Email already exists.');
+                }
+                state.users.push({ name: nameInput, email: uInput, passHash: _fastHash(pInput), role: 'User', balance: 0, joined: "Nov 2026" });
+                setActiveSession(uInput, false);
+                saveState();
+                setQuickRegisterMode(false);
+                initApp();
+                switchTab('account');
+                return;
+            }
+
+            if (tryOwnerLogin(uInput, pInput)) return;
+            const inputHash = _fastHash(pInput);
+            const found = state.users.find(u => u.role !== 'Owner' && u.email.toLowerCase() === uInput.toLowerCase() && u.passHash === inputHash);
+            if (found) {
+                setActiveSession(found.email, false);
+                saveState();
+                initApp();
+                switchTab('account');
+            } else {
+                alert('Email or Password incorrect!');
+            }
+        }
+
+        function savePanelForm(e) {
+            e.preventDefault();
+            if (!isOwnerAccount(getCurrentUser())) return;
+            const editId = document.getElementById('editingPanelId').value.trim();
+            const name = document.getElementById('newPanelName').value.trim().toUpperCase();
+            const options = collectOptionRowsFromForm();
+            const setupUrl = document.getElementById('newPanelSetupUrl').value.trim() || "https://t.me/+NTSn-rZcQK80YTA1";
+            const img = document.getElementById('newPanelImg').value.trim();
+
+            if (editId) {
+                const idx = state.panels.findIndex(p => String(p.id) === String(editId));
+                if (idx !== -1) state.panels[idx] = { ...state.panels[idx], name, options, setupUrl, img, optionKeyStock: state.panels[idx].optionKeyStock || {}, keyStock: [] };
+            } else {
+                state.panels.push({ id: Date.now(), name, options, setupUrl, img, optionKeyStock: {}, keyStock: [] });
+            }
+            saveState();
+            resetPanelEditor();
+            populateResetProductSelect();
+            renderPackages();
+            renderAdminDashboard();
+            switchTab('store');
+        }
+
+        function startEditPanel(panelId) {
+            if (!isOwnerAccount(getCurrentUser())) return;
+            const p = state.panels.find(x => String(x.id) === String(panelId));
+            if (!p) return;
+            switchTab('admin');
+            document.getElementById('editingPanelId').value = p.id;
+            document.getElementById('newPanelName').value = p.name;
+            renderOptionRows(normalizePanelOptions(p));
+            document.getElementById('newPanelSetupUrl').value = p.setupUrl || '';
+            document.getElementById('newPanelImg').value = p.img || '';
+            document.getElementById('cancelEditPanelBtn').classList.remove('hidden');
+            document.getElementById('addPackageCard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deletePanel(panelId) {
+            if (!isOwnerAccount(getCurrentUser())) return;
+            state.panels = state.panels.filter(p => String(p.id) !== String(panelId));
+            saveState();
+            populateResetProductSelect();
+            renderPackages();
+            renderAdminDashboard();
+        }
+
+        function resetPanelEditor() {
+            document.getElementById('editingPanelId').value = '';
+            document.getElementById('newPanelName').value = '';
+            renderOptionRows(DEFAULT_OPTIONS);
+            document.getElementById('newPanelSetupUrl').value = '';
+            document.getElementById('newPanelImg').value = '';
+            document.getElementById('cancelEditPanelBtn').classList.add('hidden');
+        }
+
+        function renderCardArtwork(p) {
+            if (p.img && (p.img.startsWith('http') || p.img.startsWith('data:image'))) {
+                return `<img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">`;
+            }
+            return `
+                <div class="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-gradient-to-b from-slate-900 to-slate-950">
+                    <i class="fas fa-mobile-alt theme-text text-xl mb-1"></i>
+                    <span class="font-game text-[11px] font-bold text-slate-100 leading-tight">${p.name}</span>
+                </div>
+            `;
+        }
+
+        function renderPackages() {
+            const container = document.getElementById('packagesContainer');
+            if (!container) return;
+            if (!Array.isArray(state.panels) || state.panels.length === 0) {
+                container.innerHTML = `<p class="col-span-3 text-xs text-slate-400 text-center py-8">No packages added yet.</p>`;
+                return;
+            }
+            container.innerHTML = state.panels.map((p, idx) => {
+                const opts = normalizePanelOptions(p);
+                const firstOpt = opts[0];
+                const lastOpt = opts[opts.length - 1];
+                const priceSummary = opts.length > 1 ? `${firstOpt.price}৳ - ${lastOpt.price}৳` : `${firstOpt.price}৳`;
+                const tgUrl = p.setupUrl || 'https://t.me/+NTSn-rZcQK80YTA1';
+                const stockCount = opts.reduce((n, opt) => n + getOptionStock(p, opt.label).length, 0);
+                const isOutOfStock = stockCount === 0;
+                const delaySec = (idx * 0.45).toFixed(2);
+
+                return `
+                <div class="cyan-card rounded-2xl p-2 flex flex-col justify-between relative">
+                    <div>
+                        <div class="aspect-square rounded-xl overflow-hidden bg-slate-950 border theme-border mb-2 relative">
+                            ${renderCardArtwork(p)}
+                            ${isOutOfStock
+                                ? `<span class="absolute top-1.5 left-1.5 bg-rose-600/95 text-white font-game font-extrabold text-[9px] px-2 py-0.5 rounded-full">${getText('stockOut')}</span>`
+                                : `<span class="absolute top-1.5 left-1.5 theme-btn-solid font-game font-extrabold text-[9px] px-2 py-0.5 rounded-full">${stockCount} LEFT</span>`
+                            }
+                        </div>
+                        <div class="bg-[#070b14] border theme-border rounded-xl py-1.5 px-1.5 text-center mb-2 pkg-name-box">
+                            <div class="font-game text-[11px] pkg-name-animated" style="animation-delay: -${delaySec}s, -${delaySec}s;">${p.name}</div>
+                        </div>
+                        <div class="text-center mb-2">
+                            <span class="inline-block theme-btn-soft theme-text font-game font-extrabold text-[11px] px-2.5 py-0.5 rounded-full">${priceSummary}</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="w-full theme-btn-soft text-white font-game font-bold text-[10px] py-1.5 rounded-xl flex items-center justify-center gap-1 transition">
+                            <i class="fas fa-folder-open text-[9px] theme-text"></i>
+                            <span>${getText('fileAndSetup')}</span>
+                        </a>
+                        ${isOutOfStock
+                            ? `<button type="button" onclick="openCheckout(${p.id})" class="w-full bg-rose-950/70 border border-rose-500/50 text-rose-300 font-game font-extrabold text-[11px] py-2 rounded-xl flex items-center justify-center gap-1 transition">
+                                <i class="fas fa-ban text-[10px]"></i>
+                                <span>${getText('stockOut')}</span>
+                               </button>`
+                            : `<button type="button" onclick="openCheckout(${p.id})" class="w-full theme-btn-solid font-game font-extrabold text-[11px] py-2 rounded-xl flex items-center justify-center gap-1 transition">
+                                <i class="fas fa-shopping-cart text-[10px]"></i>
+                                <span>${getText('buyNow')}</span>
+                               </button>`
+                        }
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        function selectPaymentMethodCard(methodName) {
+            document.getElementById('payMethod').value = methodName;
+            updateCheckoutTotalDisplay();
+        }
+
+        function syncPaymentMethodCards(activeMethod) {
+            ['Wallet Balance', 'bKash', 'Nagad'].forEach(m => {
+                const card = document.getElementById(`methodCard-${m}`);
+                if (!card) return;
+                card.className = (m === activeMethod)
+                    ? "p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/15 text-center transition"
+                    : "p-2.5 rounded-xl border theme-border bg-[#070b14] text-center transition";
+            });
+        }
+
+        function openCheckout(id) {
+            const user = getCurrentUser();
+            if (!user) {
+                openAuth('login');
+                return;
+            }
+            state.selectedPanelForBuy = id;
+            const p = state.panels.find(x => x.id === id);
+            const opts = normalizePanelOptions(p);
+            const selectEl = document.getElementById('checkoutPriceSelect');
+            selectEl.innerHTML = opts.map((opt, idx) => {
+                const available = getOptionStock(p, opt.label).length;
+                const stockTag = available === 0 ? ` — ${getText('stockOut')}` : ` — ${opt.price}৳ • ${available} left`;
+                return `<option value="${idx}">${opt.label}${stockTag}</option>`;
+            }).join('');
+
+            if ((user.balance || 0) >= opts[0].price) {
+                document.getElementById('payMethod').value = 'Wallet Balance';
+            }
+            updateCheckoutTotalDisplay();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function getSelectedCheckoutOption(panel) {
+            const opts = normalizePanelOptions(panel);
+            const idx = Number(document.getElementById('checkoutPriceSelect').value) || 0;
+            return opts[idx] || opts[0] || { label: "1 Day", price: 50 };
+        }
+
+        function updateCheckoutTotalDisplay() {
+            const user = getCurrentUser();
+            const p = state.panels.find(x => x.id === state.selectedPanelForBuy);
+            const chosenPrice = Number(selectedOpt.price) || 0;
+            const chosenLabel = selectedOpt.label || "1 Day";
+            const method = document.getElementById('payMethod').value;
+            const balance = user ? (Number(user.balance) || 0) : 0;
+            const stockCount = p ? getOptionStock(p, selectedOpt.label).length : 0;
+            const isOutOfStock = stockCount === 0;
+            const senderInput = document.getElementById('senderNo');
+            const trxInput = document.getElementById('trxId');
+            const confirmBtn = document.getElementById('confirmOrderBtn');
+
+            syncPaymentMethodCards(method);
+
+            let statusNotice = '';
+            if (isOutOfStock) {
+                senderInput.required = false;
+                trxInput.required = false;
+                statusNotice = `<p class="text-rose-400 font-extrabold pt-1">${getText('stockOut')}</p>`;
+                confirmBtn.innerText = getText('stockOut');
+            } else if (method === 'Wallet Balance') {
+                senderInput.required = false;
+                trxInput.required = false;
+                confirmBtn.innerText = `${getText('buyWithBalance')} (${chosenPrice}৳)`;
+                statusNotice = balance >= chosenPrice
+                    ? `<p class="text-emerald-300 font-semibold pt-1">Balance: ${balance}৳ • Stock: ${stockCount}</p>`
+                    : `<p class="text-rose-400 font-semibold pt-1">Low balance (${balance}৳ / ${chosenPrice}৳)</p>`;
+            } else {
+                senderInput.required = true;
+                trxInput.required = true;
+                confirmBtn.innerText = `CONFIRM ORDER (${chosenPrice}৳)`;
+            }
+
+            document.getElementById('paymentDetails').innerHTML = `
+                <p>Package: <strong class="theme-text">${p ? p.name : ''}</strong></p>
+                <p>Option: <strong class="text-white">${chosenLabel} — ${chosenPrice}৳</strong> | Balance: <strong class="theme-text">${balance}৳</strong></p>
+                ${statusNotice}
+            `;
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        function submitPurchase(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) return openAuth('login');
+            const p = state.panels.find(x => x.id === state.selectedPanelForBuy);
+            const selectedOpt = p ? getSelectedCheckoutOption(p) : null;
+            if (!p || !selectedOpt || getOptionStock(p, selectedOpt.label).length === 0) {
+                alert(getText('stockOut'));
+                return;
+            }
+            const method = document.getElementById('payMethod').value;
+            const rawSender = document.getElementById('senderNo').value.trim();
+            const rawTrx = document.getElementById('trxId').value.trim();
+            const chosenPrice = Number(selectedOpt.price) || 0;
+            const chosenLabel = selectedOpt.label || "1 Day";
+
+            if (method === 'Wallet Balance') {
+                if ((Number(user.balance) || 0) < chosenPrice) {
+                    alert(`Insufficient balance (${user.balance || 0}৳ / ${chosenPrice}৳)`);
+                    return;
+                }
+                const customStockKey = claimStockedKeyOnly(p, chosenLabel);
+                if (!customStockKey) return;
+                user.balance = (Number(user.balance) || 0) - chosenPrice;
+                state.orders.unshift({
+                    id: Date.now(),
+                    panelId: p.id,
+                    optionLabel: chosenLabel,
+                    user: user.email,
+                    userName: user.name || user.email.split('@')[0],
+                    panelName: `${p.name} • ${chosenLabel} (${chosenPrice}৳)`,
+                    amount: chosenPrice,
+                    method: 'Wallet Balance (Instant)',
+                    senderNo: rawSender || user.email,
+                    trxId: rawTrx || `WALLET-${Date.now().toString().slice(-6)}`,
+                    status: 'Approved',
+                    key: customStockKey
+                });
+                saveState();
+                closeCheckout();
+                initApp();
+                switchTab('orders');
+                alert(`${PAYMENT_SUCCESS_BANNER}\n\nKey: ${customStockKey}`);
+                return;
+            }
+
+            if (!rawSender || !rawTrx) {
+                alert('Sender Number & TrxID required.');
+                return;
+            }
+            state.orders.unshift({
+                id: Date.now(),
+                panelId: p.id,
+                optionLabel: chosenLabel,
+                user: user.email,
+                userName: user.name || user.email.split('@')[0],
+                panelName: `${p.name} • ${chosenLabel} (${chosenPrice}৳)`,
+                amount: chosenPrice,
+                method,
+                senderNo: rawSender,
+                trxId: rawTrx,
+                status: 'Pending',
+                key: 'PENDING'
+            });
+            saveState();
+            closeCheckout();
+            initApp();
+            switchTab('orders');
+            alert(PAYMENT_SUCCESS_BANNER);
+        }
+
+        function submitFundRequest(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) return openAuth('login');
+            state.tickets.unshift({
+                id: Date.now(),
+                user: user.email,
+                type: 'ADD FUND',
+                phone: document.getElementById('fundSender').value.trim(),
+                trx: document.getElementById('fundTrx').value.trim(),
+                msg: `${document.getElementById('fundMethod').value}: ${document.getElementById('fundAmount').value}৳`
+            });
+            saveState();
+            e.target.reset();
+            renderAdminDashboard();
+            alert('Fund request submitted.');
+        }
+
+        function submitSupportTicket(e) {
+            e.preventDefault();
+            const user = getCurrentUser();
+            state.tickets.unshift({
+                id: Date.now(),
+                user: user ? user.email : 'Guest',
+                type: 'SUPPORT',
+                phone: document.getElementById('ticketPhone').value.trim(),
+                trx: document.getElementById('ticketTrx').value.trim() || 'N/A',
+                msg: document.getElementById('ticketMsg').value.trim()
+            });
+            saveState();
+            e.target.reset();
+            renderTickets();
+            renderAdminDashboard();
+            alert('Ticket submitted.');
+        }
+
+        function renderTickets() {
+            const list = document.getElementById('userTicketsList');
+            if (!list) return;
+            const user = getCurrentUser();
+            const myTickets = state.tickets.filter(t => !user || t.user === user.email || t.user === 'Guest');
+            list.innerHTML = myTickets.slice(0, 5).map(t => `
+                <div class="cyan-card rounded-2xl p-3.5 text-xs space-y-1">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold theme-text">${t.type} • ${t.phone}</span>
+                        <span class="text-[10px] text-slate-400">TrxID: ${t.trx}</span>
+                    </div>
+                    <p class="text-slate-300">${t.msg}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('userOrdersList');
+            if (!container) return;
+            const user = getCurrentUser();
+            if (!user) {
+                container.innerHTML = `<div class="cyan-card rounded-2xl p-6 text-center text-xs text-slate-400">Please login first.</div>`;
+                return;
+            }
+            const myOrders = state.orders.filter(o => o.user === user.email);
+            if (myOrders.length === 0) {
+                container.innerHTML = `<div class="cyan-card rounded-2xl p-6 text-center text-xs text-slate-400">No orders yet.</div>`;
+                return;
+            }
+            container.innerHTML = myOrders.map(o => {
+                const safeKey = String(o.key || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                return `
+                <div class="cyan-card rounded-2xl p-4 text-xs space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-white text-sm">${o.panelName}</span>
+                        <span class="px-2.5 py-0.5 rounded-full font-bold theme-btn-soft theme-text">${o.status}</span>
+                    </div>
+                    <div class="text-slate-400 flex flex-wrap gap-3 bg-[#070b14] p-2.5 rounded-xl border theme-border">
+                        <span>Method: <strong class="text-slate-200">${o.method}</strong></span>
+                        <span>Amount: <strong class="theme-text">${o.amount}৳</strong></span>
+                        <span>TrxID: <strong class="text-slate-200">${o.trxId}</strong></span>
+                    </div>
+                    ${o.key !== 'PENDING'
+                        ? `<div class="bg-[#070b14] border theme-border p-3 rounded-xl text-slate-200 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-[11px] theme-text block">Password / Key:</span>
+                                <strong class="text-white block mt-0.5 text-sm font-mono break-all select-all">${o.key}</strong>
+                            </div>
+                            <button type="button" onclick="copyTextToClipboard('${safeKey}', this)" class="theme-btn-solid font-extrabold text-[11px] px-3 py-2 rounded-xl flex items-center gap-1.5 shrink-0">
+                                <i class="fas fa-copy"></i><span>Copy</span>
+                            </button>
+                           </div>`
+                        : `<div class="text-amber-300 bg-amber-950/20 p-2 rounded-xl">Pending delivery...</div>`
+                    }
+                </div>
+            `;
+            }).join('');
+        }
+
+        function renderAccount() {
+            const user = getCurrentUser();
+            if (!user) return;
+            const myOrders = state.orders.filter(o => o.user === user.email);
+            const totalSpent = myOrders.reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+            document.getElementById('accGreeting').innerText = `Hello, ${(user.name || user.email.split('@')[0]).toUpperCase()}`;
+            document.getElementById('accEmailSub').innerText = user.email;
+            document.getElementById('accMemberSince').innerText = `Member since ${user.joined || 'Nov 2026'}`;
+            document.getElementById('accRoleBadge').innerText = user.role;
+            document.getElementById('accBalanceNum').innerText = user.balance || 0;
+            document.getElementById('accTotalOrders').innerText = myOrders.length;
+            document.getElementById('accTotalSpent').innerText = totalSpent;
+        }
+
+        function refreshAccountStats() {
+            renderAccount();
+            renderNavAuth();
+        }
+
+        function openAuth(mode) {
+            state.isRegisterMode = (mode === 'register');
+            const nameWrap = document.getElementById('authNameFieldWrap');
+            const nameInput = document.getElementById('authName');
+            document.getElementById('authEmail').value = '';
+            document.getElementById('authPass').value = '';
+
+            if (state.isRegisterMode) {
+                nameWrap.classList.remove('hidden');
+                nameInput.required = true;
+                document.getElementById('authTitle').innerText = getText('createAccountBtn');
+                document.getElementById('authSubmitBtn').innerText = getText('createAccountBtn');
+                document.getElementById('authSwitchBtn').innerText = getText('loginNow');
+            } else {
+                nameWrap.classList.add('hidden');
+                nameInput.required = false;
+                document.getElementById('authTitle').innerText = getText('authorizeAccess');
+                document.getElementById('authSubmitBtn').innerText = getText('loginNow');
+                document.getElementById('authSwitchBtn').innerText = getText('createAccountBtn');
+            }
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function closeAuth() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        function toggleAuthMode() {
+            state.isRegisterMode = !state.isRegisterMode;
+            openAuth(state.isRegisterMode ? 'register' : 'login');
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const name = document.getElementById('authName').value.trim();
+            const email = document.getElementById('authEmail').value.trim();
+            const pass = document.getElementById('authPass').value.trim();
+
+            if (state.isRegisterMode) {
+                if (!name) return alert('Name required.');
+                if (state.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+                    return alert('Email already exists.');
+                }
+                state.users.push({ name, email, passHash: _fastHash(pass), role: 'User', balance: 0, joined: "Nov 2026" });
+                setActiveSession(email, false);
+            } else {
+                if (tryOwnerLogin(email, pass)) {
+                    closeAuth();
+                    return;
+                }
+                const inputHash = _fastHash(pass);
+                const found = state.users.find(u => u.role !== 'Owner' && u.email.toLowerCase() === email.toLowerCase() && u.passHash === inputHash);
+                if (!found) {
+                    return alert('Email or Password incorrect!');
+                }
+                setActiveSession(found.email, false);
+            }
+            saveState();
+            closeAuth();
+            initApp();
+            switchTab(isOwnerAccount(getCurrentUser()) ? 'admin' : 'account');
+        }
+
+        function logout() {
+            setActiveSession(null, false);
+            initApp();
+            switchTab('store');
+        }
+
+        function sendMoneyToAccount(targetEmail, amt) {
+            if (!isOwnerAccount(getCurrentUser())) return;
+            const cleanEmail = (targetEmail || '').trim();
+            const amount = Number(amt);
+            if (!cleanEmail || !amount || amount <= 0) return;
+
+            let target = state.users.find(u => u.email.toLowerCase() === cleanEmail.toLowerCase());
+            if (!target) {
+                target = { name: cleanEmail.split('@')[0].toUpperCase(), email: cleanEmail, passHash: _fastHash('owner_created'), role: 'User', balance: 0, joined: "Nov 2026" };
+                state.users.push(target);
+            }
+            target.balance = (Number(target.balance) || 0) + amount;
+            saveState();
+            initApp();
+            alert(`${PAYMENT_SUCCESS_BANNER}\n\n${amount}৳ sent to ${target.email}.`);
+        }
+
+        function ownerSendMoneyForm(e) {
+            e.preventDefault();
+            sendMoneyToAccount(document.getElementById('ownerTargetAccount').value, document.getElementById('ownerSendAmount').value);
+            e.target.reset();
+        }
+
+        function renderAdminDashboard() {
+            const user = getCurrentUser();
+            if (!isOwnerAccount(user)) return;
+
+            const meta = getOwnerMeta();
+            const editNameEl = document.getElementById('editOwnerName');
+            const editEmailEl = document.getElementById('editOwnerEmail');
+            const editPassEl = document.getElementById('editOwnerPass');
+            if (editNameEl && document.activeElement !== editNameEl) editNameEl.value = meta.name;
+            if (editEmailEl && document.activeElement !== editEmailEl) editEmailEl.value = user.email || '';
+            if (editPassEl && document.activeElement !== editPassEl) editPassEl.value = '';
+
+            populateStockPanelDropdown();
+
+            document.getElementById('ownerExistingPanelsList').innerHTML = state.panels.map(p => {
+                const stockLeft = normalizePanelOptions(p).reduce((n, opt) => n + getOptionStock(p, opt.label).length, 0);
+                const opts = normalizePanelOptions(p);
+                const summary = opts.map(o => `${o.label}: ${o.price}৳`).join(' | ');
+                return `
+                <div class="bg-[#070b14] border theme-border rounded-xl p-2.5 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-bold text-white truncate">
+                                ${p.name}
+                                <span class="text-[10px] ml-1 px-2 py-0.5 rounded-full theme-btn-soft theme-text">${stockLeft > 0 ? stockLeft + ' Keys' : 'STOCK OUT'}</span>
+                            </div>
+                            <div class="text-[11px] theme-text truncate">${summary}</div>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0">
+                            <button type="button" onclick="startEditPanel(${p.id})" class="theme-btn-soft text-white px-2.5 py-1.5 rounded-lg font-bold">Edit</button>
+                            <button type="button" onclick="deletePanel(${p.id})" class="bg-rose-950/60 border border-rose-500/40 text-rose-300 px-2.5 py-1.5 rounded-lg font-bold">Del</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            const datalist = document.getElementById('registeredUsersDatalist');
+            if (datalist) datalist.innerHTML = state.users.map(u => `<option value="${u.email}"></option>`).join('');
+
+            const countBadge = document.getElementById('totalRegisteredCount');
+            if (countBadge) countBadge.innerText = `${state.users.length} Accounts`;
+
+            document.getElementById('adminUserRoleList').innerHTML = state.users.map((u) => {
+                const safeEmailForCopy = String(u.email || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+                return `
+                <div class="bg-[#070b14] border theme-border p-3 rounded-2xl space-y-2">
+                    <div class="flex justify-between items-center text-white gap-2">
+                        <span class="font-extrabold text-sm">${u.name || 'No Name'} <span class="text-[10px] px-2 py-0.5 rounded-full theme-btn-soft theme-text">${u.role}</span></span>
+                        <span class="text-emerald-300 font-extrabold">${u.balance || 0}৳</span>
+                    </div>
+                    <div class="text-[11px] flex items-center justify-between gap-2">
+                        <span class="theme-text truncate select-all">${u.email}</span>
+                        <button type="button" onclick="copyTextToClipboard('${safeEmailForCopy}', this)" class="theme-btn-soft px-2 py-0.5 rounded-lg text-[10px] font-bold">Copy</button>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="number" min="1" id="bal_input_${u.email.replace(/[^a-zA-Z0-9]/g, '_')}" placeholder="Amount ৳" class="bg-[#0e1626] border theme-border rounded-xl p-2 text-white w-28">
+                        <button type="button" onclick="addUserBalance('${u.email}')" class="bg-emerald-400 text-slate-950 font-bold px-3 py-2 rounded-xl">Send Money</button>
+                    </div>
+                </div>
+            `;
+            }).join('');
+
+            const list = document.getElementById('adminOrdersList');
+            list.innerHTML = state.orders.length === 0
+                ? `<p class="text-slate-400">No orders yet.</p>`
+                : state.orders.map(o => `
+                    <div class="bg-[#070b14] border theme-border p-3 rounded-2xl space-y-2">
+                        <div class="flex justify-between">
+                            <span class="font-bold text-white">${o.panelName}</span>
+                            <span class="theme-text">${o.status}</span>
+                        </div>
+                        <div class="text-slate-400">${o.user} | ${o.method} | TrxID: <strong class="text-white">${o.trxId}</strong></div>
+                        <div class="flex gap-2">
+                            <input type="text" id="admin_key_${o.id}" value="${o.key !== 'PENDING' ? o.key : ''}" placeholder="Enter password/key..." class="bg-[#0e1626] border theme-border rounded-xl p-2 text-white flex-1">
+                            <button type="button" onclick="useOrderDurationStock(${o.id})" class="theme-btn-soft font-bold px-2 py-2 rounded-xl">Use ${o.optionLabel || 'matching'} Stock</button>
+                            <button type="button" onclick="saveAdminOrderKey(${o.id})" class="theme-btn-solid font-bold px-3 py-2 rounded-xl">Save</button>
+                        </div>
+                    </div>
+                `).join('');
+
+            const tList = document.getElementById('adminTicketsList');
+            tList.innerHTML = state.tickets.length === 0
+                ? `<p class="text-slate-400">No support tickets or fund requests.</p>`
+                : state.tickets.map(t => `
+                    <div class="bg-[#070b14] border theme-border p-3 rounded-2xl space-y-1">
+                        <div class="font-bold theme-text">[${t.type}] ${t.user} • ${t.phone} • ${t.trx}</div>
+                        <div class="text-slate-300">${t.msg}</div>
+                    </div>
+                `).join('');
+        }
+
+        function addUserBalance(email) {
+            const inputId = 'bal_input_' + email.replace(/[^a-zA-Z0-9]/g, '_');
+            sendMoneyToAccount(email, Number(document.getElementById(inputId).value));
+        }
+
+        function useOrderDurationStock(orderId) {
+            if (!isOwnerAccount(getCurrentUser())) return;
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+            const panel = state.panels.find(p => String(p.id) === String(order.panelId));
+            if (!panel || !order.optionLabel) return alert('This order has no matching duration information. Please enter the key manually.');
+            const key = claimStockedKeyOnly(panel, order.optionLabel);
+            if (!key) return alert(`No key left for ${order.optionLabel}.`);
+            document.getElementById(`admin_key_${orderId}`).value = key;
+            saveState();
+            renderPackages();
+            renderAdminDashboard();
+            const input = document.getElementById(`admin_key_${orderId}`);
+            if (input) input.value = key;
+            alert(`Matching ${order.optionLabel} key loaded. Press Save to deliver it.`);
+        }
+
+        function saveAdminOrderKey(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            const keyVal = document.getElementById(`admin_key_${orderId}`).value.trim();
+            if (!keyVal) return;
+            order.key = keyVal;
+            order.status = 'Approved';
+            saveState();
+            initApp();
+            alert('Key saved.');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
